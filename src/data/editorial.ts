@@ -1,10 +1,3 @@
-export interface FormulaQuality {
-  index: string;
-  title: string;
-  subtitle: string;
-  description: string;
-}
-
 export const ISO_PHILOSOPHY = {
   eyebrow: 'THE PHILOSOPHY',
   headingLead: 'More Than Colour.',
@@ -22,41 +15,18 @@ export const ISO_PHILOSOPHY = {
   },
 } as const;
 
-export const ISO_FORMULA = {
-  eyebrow: 'THE ISO FORMULA',
-  headingLead: 'Colour,',
-  headingAccent: 'Without Compromise.',
-  intro: 'Dense pigment in a feather-light velvet-satin veil.',
+export const ISO_ART_OF_COLOUR = {
+  eyebrow: 'THE ART OF COLOUR',
+  headingLead: 'A Study in',
+  headingAccent: 'Burgundy.',
+  supportingLine: 'SIX FRAMES. ONE SIGNATURE.',
   image: {
-    src: '/images/iso-product-formula.jpg',
-    alt: 'Macro studio photograph of an open unbranded deep burgundy and antique gold ISO lipstick standing beside its detached cap against dark burgundy stone',
-    caption: 'NO. 01 — VELVET BURGUNDY ARCHITECTURE',
-    placeholderHint: 'public/images/iso-product-formula.jpg · 3:4 portrait',
+    src: '/images/iso-burgundy-campaign.webp',
+    alt: 'Six-panel luxury burgundy beauty campaign collage featuring model portraits, extreme lip close-up, lipstick application, burgundy rose study, and product photography',
   },
-  qualities: [
-    {
-      index: '01',
-      title: 'Rich Pigment',
-      subtitle: 'Expressive Colour Payoff',
-      description: 'True-to-bullet depth from the very first pass.',
-    },
-    {
-      index: '02',
-      title: 'Smooth Application',
-      subtitle: 'Glides On Effortlessly',
-      description: 'Warms on contact for calm, zero-drag precision.',
-    },
-    {
-      index: '03',
-      title: 'Lightweight Feel',
-      subtitle: 'Weightless Wear',
-      description: 'Breathable comfort that disappears as it sets.',
-    },
-    {
-      index: '04',
-      title: 'Lasting Impression',
-      subtitle: 'Built To Stay',
-      description: 'Softens gracefully into a lingering satin stain.',
-    },
-  ] satisfies readonly FormulaQuality[],
+  statementHeading: 'Colour is an expression. Make it yours.',
+  statementCopy:
+    'From the first touch of pigment to the final impression, every detail is designed to make a statement.',
+  ctaLabel: 'DISCOVER THE COLLECTION',
+  ctaHref: '#the-collection',
 } as const;

@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { CartProvider } from '@/context/CartContext';
+import { IntroVideo, hasSeenIntro } from '@/components/IntroVideo';
 import { Navbar } from '@/components/Navbar';
 import { ShoppingBagDrawer } from '@/components/ShoppingBagDrawer';
 import { CustomShadeModal } from '@/components/CustomShadeModal';
@@ -20,9 +22,13 @@ import { Footer } from '@/sections/Footer';
 const ENABLE_PERSISTENT_LIPSTICK = false;
 
 export function App() {
+  const [isIntroActive, setIsIntroActive] = useState<boolean>(() => !hasSeenIntro());
+
   return (
     <MotionConfig reducedMotion="user">
       <CartProvider>
+        <IntroVideo onComplete={() => setIsIntroActive(false)} />
+
         {/* Accessible keyboard skip link */}
         <a
           href="#main-content"
@@ -37,7 +43,7 @@ export function App() {
         {ENABLE_PERSISTENT_LIPSTICK && <PersistentLipstick />}
 
         <main id="main-content" className="relative w-full bg-iso-burgundy">
-          <Hero />
+          <Hero isIntroActive={isIntroActive} />
           <BrandPhilosophy />
           <ProductFeatures />
           <Collection />
