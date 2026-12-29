@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/*  ISO Design Tokens (Tailwind v4 @theme)                                    */
+/* -------------------------------------------------------------------------- */
+@theme {
+  /* Brand Palette */
+  --color-iso-burgundy: #2C101B;
+  --color-iso-wine: #742D42;
+  --color-iso-rose: #C47D83;
+  --color-iso-ivory: #F5EEE7;
+  --color-iso-gold: #C6A46A;
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Easing curves */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-editorial: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  CSS Custom Properties                                                     */
+/* -------------------------------------------------------------------------- */
+:root {
+  --iso-burgundy: #2C101B;
+  --iso-wine: #742D42;
+  --iso-rose: #C47D83;
+  --iso-ivory: #F5EEE7;
+  --iso-gold: #C6A46A;
+
+  /* Semantic surfaces & text */
+  --iso-bg-primary: var(--iso-burgundy);
+  --iso-text-primary: var(--iso-ivory);
+  --iso-accent: var(--iso-gold);
+
+  /* Typography tokens */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-display: clamp(4rem, 12vw, 10rem);
+
+  color-scheme: dark;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Global CSS Reset (@layer base preserves Tailwind utility precedence)      */
+/* -------------------------------------------------------------------------- */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background-color: var(--iso-bg-primary);
+    color: var(--iso-text-primary);
+    font-family: var(--font-body);
+    scroll-behavior: auto; /* Native scroll managed cleanly with GSAP ScrollTrigger */
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    background-color: var(--iso-bg-primary);
+    color: var(--iso-text-primary);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  img,
+  picture,
+  svg,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--iso-gold);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background-color: var(--iso-wine);
+    color: var(--iso-ivory);
+  }
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
