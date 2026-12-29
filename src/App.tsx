@@ -1,6 +1,9 @@
 import { MotionConfig } from 'framer-motion';
 import { Navbar } from '@/components/Navbar';
+import { PersistentLipstick } from '@/components/PersistentLipstick';
 import { Hero } from '@/sections/Hero';
+import { BrandPhilosophy } from '@/sections/BrandPhilosophy';
+import { ProductFeatures } from '@/sections/ProductFeatures';
 
 export function App() {
   return (
@@ -14,9 +17,12 @@ export function App() {
       </a>
 
       <Navbar />
+      <PersistentLipstick />
 
       <main id="main-content" className="relative w-full bg-iso-burgundy">
         <Hero />
+        <BrandPhilosophy />
+        <ProductFeatures />
       </main>
     </MotionConfig>
   );
