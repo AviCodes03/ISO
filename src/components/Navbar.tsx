@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, ShoppingBag, X } from 'lucide-react';
 import { ISO_BRAND, ISO_NAV_ITEMS, LUXURY_EASE } from '@/data/brand';
 import { useScrolled } from '@/hooks/useScrolled';
+import { useCart } from '@/hooks/useCart';
 import { EditorialLink } from './EditorialLink';
 
 /**
@@ -11,6 +12,7 @@ import { EditorialLink } from './EditorialLink';
  */
 export function Navbar() {
   const isScrolled = useScrolled(40);
+  const { itemCount, openBag } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Close mobile menu on Escape and lock background scroll while open
@@ -75,7 +77,7 @@ export function Navbar() {
           {/* Right: Editorial Action + Shopping Bag + Mobile Menu Trigger */}
           <div className="flex items-center gap-5 sm:gap-7">
             <EditorialLink
-              href="#shop-the-edit"
+              href="#the-collection-edit"
               className="hidden text-iso-gold/95 hover:text-iso-ivory md:inline-flex"
             >
               {ISO_BRAND.shopLabel}
@@ -83,11 +85,22 @@ export function Navbar() {
 
             <button
               type="button"
-              aria-label="Shopping bag (available soon)"
-              title="Shopping bag (available soon)"
-              className="inline-flex h-9 w-9 items-center justify-center text-iso-ivory/85 transition-colors duration-300 hover:text-iso-gold"
+              onClick={() => {
+                closeMenu();
+                openBag();
+              }}
+              aria-label={`Open shopping bag, ${itemCount} ${itemCount === 1 ? 'item' : 'items'}`}
+              className="relative inline-flex h-9 items-center gap-1.5 px-1 text-iso-ivory/90 transition-colors duration-300 hover:text-iso-gold"
             >
-              <ShoppingBag className="h-[1.125rem] w-[1.125rem]" strokeWidth={1.25} />
+              <ShoppingBag className="h-[1.125rem] w-[1.125rem]" strokeWidth={1.25} aria-hidden="true" />
+              <span
+                aria-hidden="true"
+                className={`inline-flex min-w-[1.125rem] items-center justify-center font-sans text-[0.625rem] font-medium tracking-[0.04em] transition-colors duration-300 ${
+                  itemCount > 0 ? 'text-iso-gold' : 'text-iso-ivory/55'
+                }`}
+              >
+                {itemCount}
+              </span>
             </button>
 
             <button
@@ -158,7 +171,7 @@ export function Navbar() {
               />
 
               <motion.a
-                href="#shop-the-edit"
+                href="#the-collection-edit"
                 onClick={closeMenu}
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}

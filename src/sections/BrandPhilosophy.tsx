@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { LUXURY_EASE } from '@/data/brand';
 import { ISO_PHILOSOPHY } from '@/data/editorial';
+import { ParallaxFrame } from '@/components/ParallaxFrame';
 
 /**
  * Phase 2 — Section 1: THE BRAND (Brand Philosophy)
@@ -22,15 +23,15 @@ export function BrandPhilosophy() {
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-iso-gold/30"
       />
 
-      <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-16 px-6 sm:px-10 lg:grid-cols-12 lg:gap-12 lg:px-14 xl:gap-16">
+      <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-14 px-6 sm:px-10 lg:grid-cols-12 lg:gap-12 lg:px-14 xl:gap-16">
         {/* Left: Asymmetric Editorial Copy */}
-        <div className="flex flex-col items-start lg:col-span-6 xl:col-span-5">
+        <div className="flex flex-col items-start lg:col-span-5 xl:col-span-5">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.85, ease: LUXURY_EASE }}
-            className="mb-7 flex items-center gap-4 sm:mb-9"
+            className="mb-6 flex items-center gap-4 sm:mb-8"
           >
             <span aria-hidden="true" className="h-px w-8 bg-iso-gold sm:w-10" />
             <span className="font-sans text-[0.6875rem] font-medium tracking-[0.3em] text-iso-wine uppercase">
@@ -44,7 +45,7 @@ export function BrandPhilosophy() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 1, delay: 0.08, ease: LUXURY_EASE }}
-            className="font-display text-[clamp(2.75rem,5.4vw,4.75rem)] font-light leading-[1.03] tracking-[-0.015em] text-iso-burgundy"
+            className="font-display text-[clamp(2.75rem,5.2vw,4.65rem)] font-light leading-[1.03] tracking-[-0.015em] text-iso-burgundy"
           >
             <span className="block">{ISO_PHILOSOPHY.headingLead}</span>
             <span className="mt-1 block italic font-light text-iso-wine">
@@ -52,12 +53,23 @@ export function BrandPhilosophy() {
             </span>
           </motion.h2>
 
+          {/* Italic supporting line */}
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.9, delay: 0.16, ease: LUXURY_EASE }}
+            className="mt-6 font-display text-2xl font-light italic tracking-[0.01em] text-iso-wine/90 sm:mt-7 sm:text-[1.65rem]"
+          >
+            {ISO_PHILOSOPHY.supportingLine}
+          </motion.p>
+
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.95, delay: 0.18, ease: LUXURY_EASE }}
-            className="mt-8 flex max-w-[32rem] flex-col gap-5 sm:mt-10"
+            transition={{ duration: 0.95, delay: 0.22, ease: LUXURY_EASE }}
+            className="mt-6 flex max-w-[31rem] flex-col gap-4 sm:mt-7"
           >
             {ISO_PHILOSOPHY.paragraphs.map((paragraph) => (
               <p
@@ -69,13 +81,13 @@ export function BrandPhilosophy() {
             ))}
           </motion.div>
 
-          {/* Editorial pull-line accent */}
+          {/* Closing editorial line */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.9, delay: 0.28, ease: LUXURY_EASE }}
-            className="mt-10 border-l border-iso-gold pl-5 sm:mt-12"
+            transition={{ duration: 0.9, delay: 0.3, ease: LUXURY_EASE }}
+            className="mt-9 border-l border-iso-gold pl-5 sm:mt-11"
           >
             <p className="font-display text-xl font-normal italic tracking-[0.01em] text-iso-burgundy sm:text-[1.375rem]">
               {ISO_PHILOSOPHY.pullLine}
@@ -83,13 +95,13 @@ export function BrandPhilosophy() {
           </motion.div>
         </div>
 
-        {/* Right: Sculptural Editorial Photograph */}
+        {/* Right: Large Model Campaign Photograph */}
         <motion.figure
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 1.15, delay: 0.12, ease: LUXURY_EASE }}
-          className="relative w-full lg:col-span-6 lg:col-start-7 xl:col-span-5 xl:col-start-8"
+          className="relative w-full lg:col-span-6 lg:col-start-7"
         >
           {/* Delicate offset architectural hairline frame (desktop accent) */}
           <div
@@ -97,7 +109,7 @@ export function BrandPhilosophy() {
             className="pointer-events-none absolute -right-3 -bottom-3 hidden h-full w-full border border-iso-gold/35 sm:-right-4 sm:-bottom-4 md:block"
           />
 
-          <div className="relative aspect-[3/4] w-full overflow-hidden bg-iso-burgundy/5">
+          <ParallaxFrame offsetPercent={2.5} className="aspect-square w-full bg-iso-burgundy">
             {!imageError ? (
               <img
                 src={ISO_PHILOSOPHY.image.src}
@@ -105,7 +117,7 @@ export function BrandPhilosophy() {
                 onError={() => setImageError(true)}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover object-center transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.025]"
+                className="h-full w-full object-cover object-[50%_22%] transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02]"
               />
             ) : (
               <div
@@ -122,7 +134,7 @@ export function BrandPhilosophy() {
                 </span>
               </div>
             )}
-          </div>
+          </ParallaxFrame>
 
           <figcaption className="mt-4 flex items-center justify-between border-t border-iso-burgundy/12 pt-3 font-sans text-[0.625rem] font-normal tracking-[0.24em] text-iso-burgundy/55 uppercase">
             <span>{ISO_PHILOSOPHY.image.caption}</span>

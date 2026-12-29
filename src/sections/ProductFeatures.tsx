@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { LUXURY_EASE } from '@/data/brand';
 import { ISO_FORMULA } from '@/data/editorial';
+import { ParallaxFrame } from '@/components/ParallaxFrame';
 
 /**
  * Phase 2 — Section 2: THE ART OF COLOUR (Product Features)
@@ -76,7 +77,10 @@ export function ProductFeatures() {
           transition={{ duration: 1.15, delay: 0.1, ease: LUXURY_EASE }}
           className="relative w-full lg:sticky lg:top-28 lg:col-span-5 lg:row-span-2 lg:row-start-1"
         >
-          <div className="relative aspect-[3/4] w-full overflow-hidden border border-iso-ivory/10 bg-iso-burgundy">
+          <ParallaxFrame
+            offsetPercent={4}
+            className="aspect-[3/4] w-full border border-iso-ivory/10 bg-iso-burgundy"
+          >
             {!imageError ? (
               <img
                 src={ISO_FORMULA.image.src}
@@ -101,7 +105,7 @@ export function ProductFeatures() {
                 </span>
               </div>
             )}
-          </div>
+          </ParallaxFrame>
 
           <figcaption className="mt-4 flex items-center justify-between border-t border-iso-ivory/12 pt-3 font-sans text-[0.625rem] font-normal tracking-[0.24em] text-iso-ivory/50 uppercase">
             <span>{ISO_FORMULA.image.caption}</span>
