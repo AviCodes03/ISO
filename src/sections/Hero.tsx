@@ -15,7 +15,7 @@ export function Hero() {
     <section
       id="top"
       aria-label="ISO campaign hero"
-      className="relative flex min-h-svh w-full flex-col justify-end overflow-hidden bg-iso-burgundy text-iso-ivory md:justify-center"
+      className="relative flex min-h-svh w-full flex-col justify-end overflow-hidden bg-iso-burgundy text-iso-ivory lg:justify-center"
     >
       {/* Full-bleed Campaign Photograph Layer */}
       <div className="absolute inset-0 z-0 overflow-hidden">
@@ -30,7 +30,7 @@ export function Hero() {
             loading="eager"
             decoding="async"
             fetchPriority="high"
-            className="h-full w-full object-cover object-[66%_16%] sm:object-[64%_22%] md:object-[62%_28%] lg:object-center"
+            className="h-full w-full object-cover object-[69%_18%] sm:object-[66%_22%] lg:object-center"
           />
         ) : (
           /* Refined fallback surface if campaign photograph is missing */
@@ -49,12 +49,12 @@ export function Hero() {
         {/* Desktop: delicate left-side deep burgundy feather so typography sits cleanly in negative space */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(44,16,27,0.72)_0%,rgba(44,16,27,0.42)_30%,rgba(44,16,27,0.06)_56%,rgba(44,16,27,0.12)_100%)] md:block"
+          className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(44,16,27,0.72)_0%,rgba(44,16,27,0.42)_30%,rgba(44,16,27,0.06)_56%,rgba(44,16,27,0.12)_100%)] lg:block"
         />
-        {/* Mobile: bottom-up deep burgundy vignette preserving the upper crop on lips & lipstick */}
+        {/* Mobile & portrait tablet: bottom-up deep burgundy vignette preserving the upper crop on lips & lipstick */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(44,16,27,0.48)_0%,rgba(44,16,27,0.02)_26%,rgba(44,16,27,0.14)_50%,rgba(44,16,27,0.76)_76%,rgba(44,16,27,0.94)_100%)] md:hidden"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(44,16,27,0.48)_0%,rgba(44,16,27,0.02)_26%,rgba(44,16,27,0.14)_48%,rgba(44,16,27,0.76)_74%,rgba(44,16,27,0.94)_100%)] lg:hidden"
         />
         {/* Top vignette to integrate the transparent navigation bar seamlessly */}
         <div
@@ -64,7 +64,7 @@ export function Hero() {
       </div>
 
       {/* Editorial Typography & CTA */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col items-start px-6 pt-32 pb-28 sm:px-10 md:py-28 lg:px-14">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col items-start px-6 pt-32 pb-32 sm:px-10 sm:pb-36 lg:py-28 lg:px-14">
         <div className="flex max-w-xl flex-col items-start">
           {/* Quiet campaign eyebrow */}
           <motion.div
