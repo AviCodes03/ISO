@@ -1,334 +1,190 @@
-import { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Expand, Plus } from 'lucide-react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowRight, Eye } from 'lucide-react';
 import { LUXURY_EASE } from '@/data/brand';
 import { ISO_COLLECTION, formatINR } from '@/data/collection';
+import { getProductDetailByProductId } from '@/data/productDetails';
 import { useCart } from '@/hooks/useCart';
 import { LiveLipstickPreview } from '@/components/LiveLipstickPreview';
+import { HERO_LIPSTICK_METRICS } from '@/components/HeroLipstickLayers';
 import { MagneticTiltFrame } from '@/components/MagneticTiltFrame';
-import { CampaignLightbox, type LightboxSlide } from '@/components/CampaignLightbox';
 
 /**
- * THE COLLECTION ("Find Your Signature.")
- * Visual product-to-model campaign experience pairing each shade's high-fashion portrait
- * with its pixel-identical studio lipstick photograph, followed by the complete Five Editions edit.
+ * THE COLLECTION
+ * Part 1: Full-bleed campaign poster featuring the transparent Signature Burgundy lipstick
+ *         floating on the left side of the Hero campaign model photograph.
+ * Part 2: Complete Five Editions shopping edit with original shade-matched model hover reveals,
+ *         mobile tap-to-toggle previews, and dedicated product detail page links.
  */
 export function Collection() {
   const { addStandardItem, openCustomModal } = useCart();
-  const [selectedId, setSelectedId] = useState<string>(ISO_COLLECTION.shades[0].id);
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [toggledCardIds, setToggledCardIds] = useState<Record<string, boolean>>({});
 
-  const activeShade =
-    ISO_COLLECTION.shades.find((shade) => shade.id === selectedId) ??
-    ISO_COLLECTION.shades[0];
-
+  const signatureShade = ISO_COLLECTION.shades[0];
   const { customEdit } = ISO_COLLECTION;
+  const customDetail = getProductDetailByProductId(customEdit.id);
 
-  // Build lightbox slides pairing every shade's model portrait + product plate
-  const lightboxSlides = useMemo<LightboxSlide[]>(
-    () =>
-      ISO_COLLECTION.shades.flatMap((shade) => [
-        {
-          id: `${shade.id}-model`,
-          image: shade.modelImage,
-          alt: shade.modelAlt,
-          eyebrow: `NO. ${shade.index} · CAMPAIGN PORTRAIT`,
-          title: shade.name,
-          caption: `${shade.shadeLabel} — ${formatINR(shade.price)}`,
-        },
-        {
-          id: `${shade.id}-product`,
-          image: shade.image,
-          alt: shade.alt,
-          eyebrow: `NO. ${shade.index} · STUDIO PRODUCT`,
-          title: shade.name,
-          caption: `${shade.finish} · ${shade.swatchHex}`,
-        },
-      ]),
-    [],
-  );
-
-  const openShadeInLightbox = (shadeId: string, mode: 'model' | 'product') => {
-    const idx = lightboxSlides.findIndex((slide) => slide.id === `${shadeId}-${mode}`);
-    setLightboxIndex(idx >= 0 ? idx : 0);
+  const toggleMobilePreview = (id: string) => {
+    setToggledCardIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   return (
     <section
       id="the-collection"
       aria-labelledby="collection-heading"
-      className="relative w-full overflow-x-clip bg-iso-ivory py-20 text-iso-burgundy sm:py-28 lg:py-36"
+      className="relative w-full overflow-x-clip bg-iso-ivory text-iso-burgundy"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-iso-gold/30"
-      />
+      {/* Part 1: Full-Screen Luxury Advertising Campaign — Signature Burgundy */}
+      <div className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#1A070F] text-iso-ivory lg:justify-center">
+        {/* Full-bleed campaign model photograph (exact Hero campaign poster) */}
+        <motion.img
+          src="/images/iso-campaign-poster.webp"
+          alt="ISO Signature Burgundy campaign portrait"
+          initial={{ opacity: 0.72, scale: 1.05 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 1.35, ease: LUXURY_EASE }}
+          loading="eager"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[56%_14%] will-change-transform lg:object-[70%_20%]"
+        />
 
-      {/* Part 1: Dual Model-to-Product Interactive Campaign Stage */}
-      <div className="mx-auto w-full max-w-[1520px] px-6 sm:px-10 lg:px-14">
-        {/* Compact Editorial Header + Swatch Strip */}
-        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-          <div className="flex flex-col items-start lg:col-span-6">
+        {/* Subtle directional dark burgundy vignette — keeps the model unobstructed */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(22,6,12,0.14)_0%,rgba(22,6,12,0.06)_36%,rgba(20,5,11,0.74)_66%,rgba(16,4,9,0.94)_100%)] lg:bg-[linear-gradient(90deg,rgba(18,4,10,0.82)_0%,rgba(20,5,11,0.54)_26%,rgba(20,5,11,0.12)_48%,rgba(20,5,11,0)_66%)]"
+        />
+
+        {/* Subtle top hairline gold accent separating from previous burgundy section */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-iso-gold/25"
+        />
+
+        {/* Left-anchored campaign lockup: transparent Signature Burgundy lipstick + product details */}
+        <div className="relative z-10 mx-auto flex w-full max-w-[1520px] px-6 pb-10 pt-[42svh] sm:px-10 sm:pb-14 lg:px-16 lg:py-16 xl:px-24">
+          <div className="flex flex-row items-end gap-6 sm:flex-col sm:items-start sm:gap-0">
+            {/* Transparent Layered Signature Burgundy Lipstick (no card, no background panel) */}
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 0.8, ease: LUXURY_EASE }}
-              className="mb-5 flex items-center gap-4"
+              initial={{ opacity: 0, x: -34, scale: 0.92 }}
+              whileInView={{ opacity: 1, x: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 1.1, delay: 0.14, ease: LUXURY_EASE }}
+              className="group relative shrink-0 sm:ml-4"
             >
-              <span aria-hidden="true" className="h-px w-8 bg-iso-gold sm:w-10" />
-              <span className="font-sans text-[0.6875rem] font-medium tracking-[0.3em] text-iso-wine uppercase">
-                {ISO_COLLECTION.eyebrow}
-              </span>
+              <div
+                role="img"
+                aria-label="ISO Signature Burgundy lacquered lipstick with brushed antique-gold collar and deep wine bullet"
+                style={{ aspectRatio: HERO_LIPSTICK_METRICS.aspectRatio }}
+                className="relative h-[clamp(185px,29svh,250px)] w-auto select-none transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:-translate-y-1.5 group-hover:scale-[1.03] sm:h-[clamp(260px,46svh,440px)]"
+              >
+                {/* Soft ambient studio shadow grounding the product inside the campaign frame */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-[2.5%] left-1/2 h-[6%] w-[94%] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(8,2,5,0.68)_0%,rgba(8,2,5,0)_74%)] blur-[6px]"
+                />
+
+                {/* Bullet layer (clipped behind brushed antique-gold collar) */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[62.5%] overflow-hidden"
+                >
+                  <img
+                    src="/images/iso-lipstick-bullet.png"
+                    alt=""
+                    draggable={false}
+                    className="block h-[70.756%] w-full object-fill"
+                  />
+                </div>
+
+                {/* Lacquered deep burgundy base + brushed antique-gold collar */}
+                <img
+                  src="/images/iso-lipstick-base.png"
+                  alt=""
+                  draggable={false}
+                  className="pointer-events-none absolute top-[29.2%] left-0 z-20 block h-[70.8%] w-full object-fill drop-shadow-[0_24px_38px_rgba(10,2,6,0.62)]"
+                />
+              </div>
             </motion.div>
 
-            <motion.h2
-              id="collection-heading"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 1, delay: 0.06, ease: LUXURY_EASE }}
-              className="font-display text-[clamp(2.75rem,5.4vw,4.75rem)] font-light leading-[1.01] tracking-[-0.015em] text-iso-burgundy"
-            >
-              {ISO_COLLECTION.headingLead}{' '}
-              <span className="italic font-light text-iso-wine">
-                {ISO_COLLECTION.headingAccent}
-              </span>
-            </motion.h2>
-          </div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.85, delay: 0.14, ease: LUXURY_EASE }}
-            className="max-w-[26rem] font-sans text-xs font-light tracking-[0.12em] leading-[1.8] text-iso-burgundy/68 uppercase lg:col-span-5 lg:col-start-8 lg:mb-2 lg:justify-self-end"
-          >
-            {ISO_COLLECTION.intro}
-          </motion.p>
-        </div>
-
-        {/* Visual Paired Stage: Model Portrait (Left) + Studio Lipstick Product (Center) + Selector (Right) */}
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:mt-14 lg:grid-cols-12 lg:items-stretch lg:gap-6 xl:gap-8">
-          {/* LEFT: Large Model Campaign Portrait wearing the selected shade */}
-          <motion.figure
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 1.05, ease: LUXURY_EASE }}
-            className="group relative lg:col-span-5"
-          >
-            <MagneticTiltFrame maxTilt={1.8} className="h-full w-full">
-              <button
-                type="button"
-                onClick={() => openShadeInLightbox(activeShade.id, 'model')}
-                aria-label={`Inspect full-screen campaign portrait of ${activeShade.name}`}
-                className="relative block aspect-[3/4] w-full overflow-hidden border border-iso-burgundy/10 bg-iso-burgundy text-left"
+            {/* Product Details Directly Below Lipstick (staggered reveal) */}
+            <div className="flex flex-col items-start pb-1 sm:mt-7 sm:pb-0 lg:mt-8">
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.8, delay: 0.26, ease: LUXURY_EASE }}
+                className="mb-2 flex items-center gap-3 sm:mb-2.5"
               >
-                {ISO_COLLECTION.shades.map((shade) => {
-                  const isSelected = shade.id === activeShade.id;
-                  return (
-                    <motion.img
-                      key={`${shade.id}-model`}
-                      src={shade.modelImage}
-                      alt={shade.modelAlt}
-                      aria-hidden={!isSelected}
-                      initial={false}
-                      animate={{
-                        opacity: isSelected ? 1 : 0,
-                        scale: isSelected ? 1 : 1.03,
-                      }}
-                      transition={{
-                        opacity: { duration: 0.6, ease: LUXURY_EASE },
-                        scale: { duration: 1.0, ease: LUXURY_EASE },
-                      }}
-                      loading="eager"
-                      decoding="async"
-                      className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
-                    />
-                  );
-                })}
+                <span aria-hidden="true" className="h-px w-6 bg-iso-gold sm:w-8" />
+                <span className="font-sans text-[0.625rem] font-medium tracking-[0.3em] text-iso-gold uppercase">
+                  Signature No. {signatureShade.index}
+                </span>
+              </motion.div>
 
-                {/* Minimal photographic label overlay */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-[linear-gradient(180deg,rgba(24,7,14,0)_0%,rgba(24,7,14,0.62)_100%)]" />
-                <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-2.5 font-sans text-[0.5625rem] tracking-[0.26em] text-iso-ivory/90 uppercase sm:top-5 sm:left-5">
-                  <span className="h-px w-5 bg-iso-gold" aria-hidden="true" />
-                  <span>On Lips · {activeShade.index}</span>
-                </div>
+              <motion.h2
+                id="collection-heading"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.9, delay: 0.34, ease: LUXURY_EASE }}
+                className="font-display text-[clamp(2rem,3.6vw,3.1rem)] font-light leading-[1.04] tracking-[-0.01em] text-iso-ivory"
+              >
+                {signatureShade.name}
+              </motion.h2>
+
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.8, delay: 0.42, ease: LUXURY_EASE }}
+                className="mt-1.5 font-sans text-[0.6875rem] font-light tracking-[0.2em] text-iso-ivory/75 uppercase"
+              >
+                {signatureShade.shadeLabel}
+              </motion.p>
+
+              <motion.span
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.8, delay: 0.48, ease: LUXURY_EASE }}
+                className="mt-2.5 font-sans text-sm font-normal tracking-[0.08em] text-iso-gold sm:mt-3"
+              >
+                {formatINR(signatureShade.price)}
+              </motion.span>
+
+              <motion.a
+                href="#the-collection-edit"
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.8, delay: 0.56, ease: LUXURY_EASE }}
+                className="group/cta relative mt-5 inline-flex items-center gap-3 pb-1.5 font-sans text-[0.625rem] font-medium tracking-[0.28em] text-iso-ivory uppercase transition-colors duration-300 hover:text-iso-gold sm:mt-6"
+              >
+                <span>Discover The Shade</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 text-iso-gold transition-transform duration-300 group-hover/cta:translate-x-1"
+                  strokeWidth={1.35}
+                  aria-hidden="true"
+                />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute right-4 bottom-4 inline-flex h-8 w-8 items-center justify-center border border-iso-ivory/30 bg-iso-burgundy/40 text-iso-ivory opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100"
-                >
-                  <Expand className="h-3.5 w-3.5" strokeWidth={1.35} />
-                </span>
-                <div className="pointer-events-none absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
-                  <span className="font-display text-2xl font-light italic text-iso-ivory sm:text-[1.75rem]">
-                    {activeShade.name}
-                  </span>
-                </div>
-              </button>
-            </MagneticTiltFrame>
-          </motion.figure>
-
-          {/* CENTER: Matching Pixel-Identical Studio Lipstick Close-Up */}
-          <motion.figure
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 1.05, delay: 0.08, ease: LUXURY_EASE }}
-            className="group relative lg:col-span-3"
-          >
-            <MagneticTiltFrame maxTilt={2.2} className="w-full">
-              <button
-                type="button"
-                onClick={() => openShadeInLightbox(activeShade.id, 'product')}
-                aria-label={`Inspect studio product photograph of ${activeShade.name}`}
-                className="relative block aspect-[3/4] w-full overflow-hidden border border-iso-burgundy/12 bg-iso-burgundy text-left lg:aspect-[3/4.6]"
-              >
-                {ISO_COLLECTION.shades.map((shade) => {
-                  const isSelected = shade.id === activeShade.id;
-                  return (
-                    <motion.img
-                      key={`${shade.id}-product`}
-                      src={shade.image}
-                      alt={shade.alt}
-                      aria-hidden={!isSelected}
-                      initial={false}
-                      animate={{
-                        opacity: isSelected ? 1 : 0,
-                        scale: isSelected ? 1 : 1.025,
-                      }}
-                      transition={{
-                        opacity: { duration: 0.55, ease: LUXURY_EASE },
-                        scale: { duration: 0.9, ease: LUXURY_EASE },
-                      }}
-                      loading="eager"
-                      decoding="async"
-                      className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-                    />
-                  );
-                })}
-
-                <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-2 font-sans text-[0.5625rem] tracking-[0.26em] text-iso-ivory/80 uppercase">
-                  <span className="h-px w-4 bg-iso-gold/80" aria-hidden="true" />
-                  <span>{activeShade.swatchHex}</span>
-                </div>
-
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-4 bottom-4 inline-flex h-8 w-8 items-center justify-center border border-iso-ivory/30 bg-iso-burgundy/40 text-iso-ivory opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100"
-                >
-                  <Expand className="h-3.5 w-3.5" strokeWidth={1.35} />
-                </span>
-              </button>
-            </MagneticTiltFrame>
-
-            <figcaption className="mt-3 flex items-center justify-between font-sans text-[0.625rem] tracking-[0.22em] text-iso-burgundy/60 uppercase">
-              <span>{activeShade.finish}</span>
-              <span className="text-iso-wine">{formatINR(activeShade.price)}</span>
-            </figcaption>
-          </motion.figure>
-
-          {/* RIGHT: Sleek Shade Swatch Ledger + Instant Add to Bag */}
-          <div className="flex flex-col justify-between lg:col-span-4 lg:pl-2">
-            <div
-              role="radiogroup"
-              aria-label="Select an ISO lipstick shade"
-              className="flex flex-col"
-            >
-              {ISO_COLLECTION.shades.map((shade) => {
-                const isSelected = shade.id === activeShade.id;
-                return (
-                  <button
-                    key={shade.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={isSelected}
-                    onClick={() => setSelectedId(shade.id)}
-                    className={`group relative flex w-full items-center gap-4 border-t border-iso-burgundy/15 py-4 text-left transition-colors duration-300 last:border-b sm:py-5 ${
-                      isSelected
-                        ? 'text-iso-burgundy'
-                        : 'text-iso-burgundy/60 hover:text-iso-burgundy'
-                    }`}
-                  >
-                    {isSelected && (
-                      <motion.span
-                        layoutId="active-shade-rule"
-                        transition={{ duration: 0.45, ease: LUXURY_EASE }}
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-iso-gold"
-                      />
-                    )}
-
-                    <span
-                      className={`relative h-9 w-9 shrink-0 transition-transform duration-300 ${
-                        isSelected
-                          ? 'ring-1 ring-iso-burgundy ring-offset-2 ring-offset-iso-ivory'
-                          : 'group-hover:scale-105'
-                      }`}
-                      style={{ backgroundColor: shade.swatchHex }}
-                      aria-hidden="true"
-                    />
-
-                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                      <span
-                        className={`font-display text-[1.45rem] leading-[1.1] transition-all duration-300 sm:text-[1.6rem] ${
-                          isSelected ? 'font-normal italic text-iso-burgundy' : 'font-light'
-                        }`}
-                      >
-                        {shade.name}
-                      </span>
-                      <span className="font-sans text-[0.625rem] tracking-[0.2em] text-iso-burgundy/52 uppercase">
-                        {shade.shadeLabel}
-                      </span>
-                    </span>
-
-                    <span className="shrink-0 font-sans text-xs font-normal tracking-[0.04em] text-iso-burgundy/80">
-                      {formatINR(shade.price)}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Active Shade Minimal Action Block */}
-            <div className="mt-8 border-l border-iso-gold pl-5">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeShade.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.35, ease: LUXURY_EASE }}
-                  aria-live="polite"
-                  className="flex flex-col items-start"
-                >
-                  <p className="font-display text-xl font-light italic leading-snug text-iso-burgundy">
-                    {activeShade.description}
-                  </p>
-
-                  <button
-                    type="button"
-                    onClick={() => addStandardItem(activeShade.id)}
-                    className="mt-6 inline-flex h-12 w-full items-center justify-center gap-3 border border-iso-burgundy bg-iso-burgundy px-6 font-sans text-[0.625rem] font-medium tracking-[0.24em] text-iso-ivory uppercase transition-colors duration-300 hover:border-iso-wine hover:bg-iso-wine"
-                  >
-                    <Plus className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                    <span>Add To Bag — {formatINR(activeShade.price)}</span>
-                  </button>
-                </motion.div>
-              </AnimatePresence>
+                  className="absolute inset-x-0 bottom-0 h-px bg-iso-gold/60 transition-colors duration-300 group-hover/cta:bg-iso-gold"
+                />
+              </motion.a>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Part 2: Complete Five-Product Luxury Shopping Edit (with Hover Product <-> Model Swap) */}
+      {/* Part 2: Refined 2x3 Editorial Lipstick Catalogue (6 Ready-Made Shades + Separate Custom Edit) */}
       <div
         id="the-collection-edit"
-        className="mx-auto mt-24 w-full max-w-[1520px] border-t border-iso-burgundy/15 px-6 pt-20 sm:mt-28 sm:px-10 sm:pt-24 lg:px-14"
+        className="mx-auto w-full max-w-[1160px] px-6 py-24 sm:px-10 sm:py-28 lg:px-12 lg:py-36"
       >
-        <div className="mb-12 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="mb-16 flex flex-col items-start justify-between gap-5 border-b border-iso-burgundy/12 pb-8 sm:mb-20 sm:flex-row sm:items-end">
           <div>
             <div className="mb-3 flex items-center gap-3">
               <span aria-hidden="true" className="h-px w-8 bg-iso-gold" />
@@ -336,280 +192,300 @@ export function Collection() {
                 {ISO_COLLECTION.editEyebrow}
               </span>
             </div>
-            <h3 className="font-display text-[clamp(2.25rem,4.4vw,3.75rem)] font-light leading-[1.06] text-iso-burgundy">
+            <h3 className="font-display text-[clamp(2.25rem,4vw,3.4rem)] font-light tracking-[0.04em] leading-[1.06] text-iso-burgundy">
               {ISO_COLLECTION.editHeading}
             </h3>
           </div>
 
-          <p className="font-sans text-[0.6875rem] font-light tracking-[0.16em] text-iso-burgundy/62 uppercase">
+          <p className="max-w-[22rem] font-sans text-[0.6875rem] font-light leading-[1.7] tracking-[0.14em] text-iso-burgundy/62 uppercase sm:text-right">
             {ISO_COLLECTION.editIntro}
           </p>
         </div>
 
-        {/* Row 1: Products 01, 02, 03 */}
-        <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
-          {ISO_COLLECTION.shades.slice(0, 3).map((product, idx) => {
-            const isHovered = hoveredCardId === product.id;
+        {/* Balanced 2 columns x 3 rows grid on desktop — medium-sized product photography */}
+        <div className="grid grid-cols-1 gap-x-10 gap-y-16 sm:grid-cols-2 lg:gap-x-20 lg:gap-y-20">
+          {ISO_COLLECTION.shades.map((product, idx) => {
+            const detail = getProductDetailByProductId(product.id);
+            const isModelShown = hoveredCardId === product.id || Boolean(toggledCardIds[product.id]);
+            const modelSrc = detail?.hoverPortrait ?? product.modelImage;
+            const modelAlt = detail?.hoverPortraitAlt ?? product.modelAlt;
+            const productRoute = detail?.route ?? `/product/${product.id}`;
+
             return (
               <motion.article
                 key={product.id}
-                initial={{ opacity: 0, y: 22 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.16 }}
-                transition={{ duration: 0.85, delay: idx * 0.06, ease: LUXURY_EASE }}
+                viewport={{ once: true, amount: 0.14 }}
+                transition={{ duration: 0.85, delay: (idx % 2) * 0.08, ease: LUXURY_EASE }}
                 onMouseEnter={() => setHoveredCardId(product.id)}
                 onMouseLeave={() => setHoveredCardId(null)}
-                className="group flex flex-col"
+                className="group mx-auto flex w-full max-w-[380px] flex-col"
               >
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedId(product.id);
-                    openShadeInLightbox(product.id, isHovered ? 'model' : 'product');
-                  }}
-                  aria-label={`View ${product.name} campaign gallery`}
-                  className="relative aspect-[3/4] w-full overflow-hidden border border-iso-burgundy/10 bg-iso-burgundy text-left"
-                >
-                  {/* Default Studio Product Photograph */}
-                  <img
-                    src={product.image}
-                    alt={product.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      isHovered ? 'scale-105 opacity-0' : 'scale-100 opacity-100'
-                    }`}
-                  />
-                  {/* Hover Reveal: Matching Shade Model Campaign Portrait */}
-                  <img
-                    src={product.modelImage}
-                    alt={product.modelAlt}
-                    loading="lazy"
-                    decoding="async"
-                    className={`absolute inset-0 h-full w-full object-cover object-top transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      isHovered ? 'scale-[1.03] opacity-100' : 'scale-100 opacity-0'
-                    }`}
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-4 left-4 font-sans text-[0.625rem] tracking-[0.26em] text-iso-ivory/90"
+                {/* Medium-sized consistent product frame (studio <-> model hover / mobile tap) */}
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-iso-burgundy">
+                  <Link
+                    to={productRoute}
+                    aria-label={`Discover ${product.name} — ${product.shadeLabel}`}
+                    className="relative block h-full w-full"
                   >
-                    {product.index}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-4 bottom-4 font-sans text-[0.5625rem] tracking-[0.24em] text-iso-ivory/90 uppercase"
-                  >
-                    {isHovered ? 'On Lips' : 'Studio'}
-                  </span>
-                </button>
+                    {/* Default Studio Product Photograph */}
+                    <img
+                      src={product.image}
+                      alt={product.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+                        isModelShown ? 'scale-105 opacity-0' : 'scale-100 opacity-100'
+                      }`}
+                    />
+                    {/* Hover / Tap Reveal: Original Shade-Matched Campaign Portrait */}
+                    <img
+                      src={modelSrc}
+                      alt={modelAlt}
+                      loading="lazy"
+                      decoding="async"
+                      className={`absolute inset-0 h-full w-full object-cover object-top transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+                        isModelShown ? 'scale-[1.03] opacity-100' : 'scale-100 opacity-0'
+                      }`}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-3.5 left-3.5 font-sans text-[0.5625rem] tracking-[0.26em] text-iso-ivory/88"
+                    >
+                      {product.index}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-3.5 bottom-3.5 hidden font-sans text-[0.5625rem] tracking-[0.24em] text-iso-ivory/88 uppercase lg:inline"
+                    >
+                      {isModelShown ? 'On Lips' : 'Studio'}
+                    </span>
+                  </Link>
 
-                <div className="flex flex-1 flex-col border-b border-iso-burgundy/15 pt-5 pb-6">
+                  {/* Mobile / Touch Accessible Toggle Alternative to Hover */}
+                  <button
+                    type="button"
+                    aria-pressed={Boolean(toggledCardIds[product.id])}
+                    aria-label={
+                      toggledCardIds[product.id]
+                        ? `Show studio lipstick photograph for ${product.name}`
+                        : `Show model portrait wearing ${product.name}`
+                    }
+                    onClick={() => toggleMobilePreview(product.id)}
+                    className="absolute right-3 bottom-3 z-10 inline-flex items-center gap-1.5 border border-iso-ivory/35 bg-[#1B070F]/72 px-2.5 py-1.5 font-sans text-[0.5625rem] tracking-[0.2em] text-iso-ivory uppercase backdrop-blur-sm transition-colors hover:border-iso-gold hover:text-iso-gold lg:hidden"
+                  >
+                    <Eye className="h-3 w-3" strokeWidth={1.35} aria-hidden="true" />
+                    <span>{toggledCardIds[product.id] ? 'Studio' : 'On Lips'}</span>
+                  </button>
+                </div>
+
+                {/* Minimal Editorial Product Details */}
+                <div className="flex flex-1 flex-col pt-5">
                   <div className="flex items-baseline justify-between gap-3">
-                    <h4 className="font-display text-2xl font-normal leading-tight text-iso-burgundy">
+                    <Link
+                      to={productRoute}
+                      className="font-display text-[1.6rem] font-normal leading-tight text-iso-burgundy transition-colors duration-300 hover:text-iso-wine"
+                    >
                       {product.name}
-                    </h4>
+                    </Link>
                     <span className="shrink-0 font-sans text-sm font-normal tracking-[0.04em] text-iso-burgundy">
                       {formatINR(product.price)}
                     </span>
                   </div>
 
-                  <div className="mt-2 flex items-center gap-2.5 font-sans text-[0.6875rem] font-light tracking-[0.14em] text-iso-burgundy/65 uppercase">
+                  <div className="mt-1.5 flex items-center gap-2 font-sans text-[0.6875rem] font-light tracking-[0.14em] text-iso-burgundy/62 uppercase">
                     <span
                       aria-hidden="true"
-                      className="h-2.5 w-2.5 shrink-0 border border-iso-burgundy/20"
+                      className="h-2 w-2 shrink-0 border border-iso-burgundy/20"
                       style={{ backgroundColor: product.swatchHex }}
                     />
                     <span>{product.shadeLabel}</span>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => addStandardItem(product.id)}
-                    className="mt-5 inline-flex h-11 w-full items-center justify-center border border-iso-burgundy/80 bg-transparent font-sans text-[0.625rem] font-medium tracking-[0.24em] text-iso-burgundy uppercase transition-colors duration-300 hover:border-iso-burgundy hover:bg-iso-burgundy hover:text-iso-ivory"
-                  >
-                    Add To Bag
-                  </button>
+                  <div className="mt-4 flex items-center justify-between gap-4 border-t border-iso-burgundy/12 pt-3.5">
+                    <Link
+                      to={productRoute}
+                      className="group/link inline-flex items-center gap-2 font-sans text-[0.625rem] font-medium tracking-[0.24em] text-iso-burgundy uppercase transition-colors duration-300 hover:text-iso-wine"
+                    >
+                      <span>Discover Product</span>
+                      <ArrowRight
+                        className="h-3 w-3 text-iso-gold transition-transform duration-300 group-hover/link:translate-x-1"
+                        strokeWidth={1.35}
+                        aria-hidden="true"
+                      />
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={() => addStandardItem(product.id)}
+                      className="font-sans text-[0.625rem] font-medium tracking-[0.22em] text-iso-wine uppercase underline-offset-4 transition-colors duration-300 hover:text-iso-burgundy hover:underline"
+                    >
+                      Add To Bag
+                    </button>
+                  </div>
                 </div>
               </motion.article>
             );
           })}
         </div>
 
-        {/* Row 2: Product 04 (Crimson Muse) + Featured 05 (The Custom Edit) */}
-        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 lg:mt-16 lg:grid-cols-12 lg:gap-x-10">
+        {/* Separate Bespoke Personalised Option — NOT counted as one of the six ready-made shades */}
+        <div
+          id="custom-edit-section"
+          className="mt-24 border-t border-iso-burgundy/15 pt-16 sm:mt-28 sm:pt-20"
+        >
+          <div className="mb-8 flex items-center gap-3">
+            <span aria-hidden="true" className="h-px w-8 bg-iso-gold" />
+            <span className="font-sans text-[0.625rem] font-medium tracking-[0.3em] text-iso-wine uppercase">
+              Personalised Commission
+            </span>
+          </div>
+
           {(() => {
-            const crimson = ISO_COLLECTION.shades[3];
-            const isHovered = hoveredCardId === crimson.id;
+            const isCustomModelShown =
+              hoveredCardId === customEdit.id || Boolean(toggledCardIds[customEdit.id]);
+            const customRoute = customDetail?.route ?? '/product/custom-edit';
+
             return (
               <motion.article
                 initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.16 }}
-                transition={{ duration: 0.85, ease: LUXURY_EASE }}
-                onMouseEnter={() => setHoveredCardId(crimson.id)}
+                transition={{ duration: 0.9, ease: LUXURY_EASE }}
+                onMouseEnter={() => setHoveredCardId(customEdit.id)}
                 onMouseLeave={() => setHoveredCardId(null)}
-                className="group flex flex-col lg:col-span-4"
+                className="relative grid grid-cols-1 overflow-hidden border border-iso-gold/30 bg-iso-burgundy text-iso-ivory sm:grid-cols-12"
               >
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedId(crimson.id);
-                    openShadeInLightbox(crimson.id, isHovered ? 'model' : 'product');
-                  }}
-                  aria-label={`View ${crimson.name} campaign gallery`}
-                  className="relative aspect-[3/4] w-full overflow-hidden border border-iso-burgundy/10 bg-iso-burgundy text-left"
-                >
-                  <img
-                    src={crimson.image}
-                    alt={crimson.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      isHovered ? 'scale-105 opacity-0' : 'scale-100 opacity-100'
-                    }`}
-                  />
-                  <img
-                    src={crimson.modelImage}
-                    alt={crimson.modelAlt}
-                    loading="lazy"
-                    decoding="async"
-                    className={`absolute inset-0 h-full w-full object-cover object-top transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      isHovered ? 'scale-[1.03] opacity-100' : 'scale-100 opacity-0'
-                    }`}
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-4 left-4 font-sans text-[0.625rem] tracking-[0.26em] text-iso-ivory/90"
-                  >
-                    {crimson.index}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-4 bottom-4 font-sans text-[0.5625rem] tracking-[0.24em] text-iso-ivory/90 uppercase"
-                  >
-                    {isHovered ? 'On Lips' : 'Studio'}
-                  </span>
-                </button>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_26%_52%,rgba(116,45,66,0.48)_0%,rgba(44,16,27,0)_64%)]"
+                />
 
-                <div className="flex flex-1 flex-col border-b border-iso-burgundy/15 pt-5 pb-6">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h4 className="font-display text-2xl font-normal leading-tight text-iso-burgundy">
-                      {crimson.name}
-                    </h4>
-                    <span className="shrink-0 font-sans text-sm font-normal tracking-[0.04em] text-iso-burgundy">
-                      {formatINR(crimson.price)}
-                    </span>
-                  </div>
+                <div className="relative flex min-h-[20rem] items-center justify-center overflow-hidden sm:col-span-5 lg:col-span-4">
+                  <Link
+                    to={customRoute}
+                    aria-label="Discover The Custom Edit personalised shade studio"
+                    className="relative flex h-full w-full items-center justify-center px-8 py-12"
+                  >
+                    <div
+                      className={`relative z-10 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isCustomModelShown ? 'scale-95 opacity-0' : 'scale-100 opacity-100'
+                      }`}
+                    >
+                      <MagneticTiltFrame maxTilt={3.5} className="w-[110px] sm:w-[126px] lg:w-[134px]">
+                        <LiveLipstickPreview
+                          hex={customEdit.defaultHex}
+                          alt={customEdit.alt}
+                        />
+                      </MagneticTiltFrame>
+                    </div>
 
-                  <div className="mt-2 flex items-center gap-2.5 font-sans text-[0.6875rem] font-light tracking-[0.14em] text-iso-burgundy/65 uppercase">
+                    {customDetail && (
+                      <img
+                        src={customDetail.hoverPortrait}
+                        alt={customDetail.hoverPortraitAlt}
+                        loading="lazy"
+                        decoding="async"
+                        className={`absolute inset-0 h-full w-full object-cover object-top transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+                          isCustomModelShown ? 'scale-[1.03] opacity-100' : 'scale-100 opacity-0'
+                        }`}
+                      />
+                    )}
+
                     <span
                       aria-hidden="true"
-                      className="h-2.5 w-2.5 shrink-0 border border-iso-burgundy/20"
-                      style={{ backgroundColor: crimson.swatchHex }}
-                    />
-                    <span>{crimson.shadeLabel}</span>
-                  </div>
+                      className="pointer-events-none absolute top-4 left-4 z-20 font-sans text-[0.5625rem] tracking-[0.26em] text-iso-gold/90 uppercase"
+                    >
+                      {customEdit.index}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-4 bottom-4 z-20 hidden font-sans text-[0.5625rem] tracking-[0.24em] text-iso-ivory/90 uppercase lg:inline"
+                    >
+                      {isCustomModelShown ? 'Campaign' : 'Bespoke'}
+                    </span>
+                  </Link>
 
                   <button
                     type="button"
-                    onClick={() => addStandardItem(crimson.id)}
-                    className="mt-5 inline-flex h-11 w-full items-center justify-center border border-iso-burgundy/80 bg-transparent font-sans text-[0.625rem] font-medium tracking-[0.24em] text-iso-burgundy uppercase transition-colors duration-300 hover:border-iso-burgundy hover:bg-iso-burgundy hover:text-iso-ivory"
+                    aria-pressed={Boolean(toggledCardIds[customEdit.id])}
+                    aria-label={
+                      toggledCardIds[customEdit.id]
+                        ? 'Show bespoke lipstick preview'
+                        : 'Show The Custom Edit model portrait'
+                    }
+                    onClick={() => toggleMobilePreview(customEdit.id)}
+                    className="absolute right-3 bottom-3 z-20 inline-flex items-center gap-1.5 border border-iso-ivory/35 bg-[#1B070F]/72 px-2.5 py-1.5 font-sans text-[0.5625rem] tracking-[0.2em] text-iso-ivory uppercase backdrop-blur-sm transition-colors hover:border-iso-gold hover:text-iso-gold lg:hidden"
                   >
-                    Add To Bag
+                    <Eye className="h-3 w-3" strokeWidth={1.35} aria-hidden="true" />
+                    <span>{toggledCardIds[customEdit.id] ? 'Bespoke' : 'Campaign'}</span>
                   </button>
+                </div>
+
+                <div className="relative z-10 flex flex-col justify-between border-t border-iso-ivory/10 px-7 py-9 sm:col-span-7 sm:border-t-0 sm:border-l sm:px-10 sm:py-11 lg:col-span-8">
+                  <div>
+                    <div className="flex flex-wrap items-baseline justify-between gap-4">
+                      <Link
+                        to={customRoute}
+                        className="font-display text-3xl font-light leading-[1.08] text-iso-ivory transition-colors duration-300 hover:text-iso-gold sm:text-4xl"
+                      >
+                        {customEdit.name}
+                      </Link>
+                      <span className="font-sans text-base font-normal tracking-[0.04em] text-iso-gold">
+                        {formatINR(customEdit.price)}
+                      </span>
+                    </div>
+
+                    <p className="mt-2 font-sans text-[0.6875rem] font-normal tracking-[0.2em] text-iso-rose uppercase">
+                      {customEdit.shadeLabel}
+                    </p>
+
+                    <p className="mt-4 max-w-[30rem] font-sans text-xs font-light leading-[1.75] text-iso-ivory/72">
+                      Choose from twelve curated pigments or compose any exact colour inside our
+                      signature burgundy and brushed antique-gold casing.
+                    </p>
+
+                    <div className="mt-6 flex items-center gap-2" aria-hidden="true">
+                      {['#8E444D', '#6C182D', '#966858', '#9E1624', '#5B2340', '#734739', '#C47D83'].map(
+                        (hex) => (
+                          <span
+                            key={hex}
+                            className="h-4 w-4 border border-iso-ivory/25"
+                            style={{ backgroundColor: hex }}
+                          />
+                        ),
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <button
+                      type="button"
+                      onClick={openCustomModal}
+                      className="group/btn inline-flex h-11 w-full items-center justify-center gap-3 border border-iso-gold/80 bg-transparent px-7 font-sans text-[0.625rem] font-medium tracking-[0.24em] text-iso-ivory uppercase transition-colors duration-300 hover:bg-iso-gold hover:text-iso-burgundy sm:w-auto"
+                    >
+                      <span>Customise Shade</span>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-1"
+                        strokeWidth={1.35}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    <Link
+                      to={customRoute}
+                      className="inline-flex h-11 items-center justify-center px-5 font-sans text-[0.625rem] font-normal tracking-[0.24em] text-iso-ivory/80 uppercase underline-offset-4 transition-colors hover:text-iso-gold hover:underline sm:w-auto"
+                    >
+                      Discover Product
+                    </Link>
+                  </div>
                 </div>
               </motion.article>
             );
           })()}
-
-          {/* 05. The Custom Edit — Bespoke Atelier Panel */}
-          <motion.article
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.16 }}
-            transition={{ duration: 0.95, delay: 0.08, ease: LUXURY_EASE }}
-            className="relative grid grid-cols-1 overflow-hidden border border-iso-gold/30 bg-iso-burgundy text-iso-ivory sm:grid-cols-12 lg:col-span-8"
-          >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_26%_52%,rgba(116,45,66,0.48)_0%,rgba(44,16,27,0)_64%)]"
-            />
-
-            <div className="relative flex min-h-[20rem] items-center justify-center px-8 py-12 sm:col-span-5 sm:py-10">
-              <span
-                aria-hidden="true"
-                className="absolute top-5 left-5 font-sans text-[0.625rem] tracking-[0.26em] text-iso-gold/90"
-              >
-                {customEdit.index}
-              </span>
-              <MagneticTiltFrame maxTilt={3.5} className="w-[120px] sm:w-[138px] xl:w-[152px]">
-                <LiveLipstickPreview
-                  hex={customEdit.defaultHex}
-                  alt={customEdit.alt}
-                />
-              </MagneticTiltFrame>
-            </div>
-
-            <div className="relative z-10 flex flex-col justify-between border-t border-iso-ivory/10 px-7 py-9 sm:col-span-7 sm:border-t-0 sm:border-l sm:px-10 sm:py-12">
-              <div>
-                <div className="mb-4 flex items-center gap-3 font-sans text-[0.625rem] font-normal tracking-[0.28em] text-iso-gold uppercase">
-                  <span aria-hidden="true" className="h-px w-6 bg-iso-gold/80" />
-                  <span>Bespoke Edition</span>
-                </div>
-
-                <div className="flex flex-wrap items-baseline justify-between gap-4">
-                  <h4 className="font-display text-3xl font-light leading-[1.08] text-iso-ivory sm:text-4xl">
-                    {customEdit.name}
-                  </h4>
-                  <span className="font-sans text-base font-normal tracking-[0.04em] text-iso-gold">
-                    {formatINR(customEdit.price)}
-                  </span>
-                </div>
-
-                <p className="mt-2 font-sans text-[0.6875rem] font-normal tracking-[0.2em] text-iso-rose uppercase">
-                  {customEdit.shadeLabel}
-                </p>
-
-                <div className="mt-8 flex items-center gap-2" aria-hidden="true">
-                  {['#8E444D', '#6C182D', '#966858', '#9E1624', '#5B2340', '#C47D83'].map(
-                    (hex) => (
-                      <span
-                        key={hex}
-                        className="h-5 w-5 border border-iso-ivory/25"
-                        style={{ backgroundColor: hex }}
-                      />
-                    ),
-                  )}
-                </div>
-              </div>
-
-              <div className="mt-10">
-                <button
-                  type="button"
-                  onClick={openCustomModal}
-                  className="group inline-flex h-12 w-full items-center justify-center gap-3 border border-iso-gold/80 bg-transparent px-7 font-sans text-[0.6875rem] font-medium tracking-[0.24em] text-iso-ivory uppercase transition-colors duration-300 hover:bg-iso-gold hover:text-iso-burgundy sm:w-auto"
-                >
-                  <span>Customise Shade</span>
-                  <ArrowRight
-                    className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
-                    strokeWidth={1.35}
-                    aria-hidden="true"
-                  />
-                </button>
-              </div>
-            </div>
-          </motion.article>
         </div>
       </div>
-
-      {/* Full-screen lightbox for Collection portraits & studio products */}
-      <CampaignLightbox
-        slides={lightboxSlides}
-        activeIndex={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onNavigate={(next) => setLightboxIndex(next)}
-      />
     </section>
   );
 }

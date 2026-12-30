@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { LUXURY_EASE } from '@/data/brand';
@@ -128,13 +129,13 @@ export function ShoppingBagDrawer() {
                     Explore our four founding shades or compose your own personalised hue in
                     The Custom Edit.
                   </p>
-                  <a
-                    href="#the-collection-edit"
+                  <Link
+                    to="/#the-collection-edit"
                     onClick={handleContinueShopping}
                     className="mt-8 inline-flex h-11 items-center justify-center border border-iso-burgundy px-7 font-sans text-[0.625rem] font-medium tracking-[0.26em] text-iso-burgundy uppercase transition-colors duration-300 hover:bg-iso-burgundy hover:text-iso-ivory"
                   >
                     Continue Shopping
-                  </a>
+                  </Link>
                 </div>
               ) : (
                 <ul aria-label="Items in your shopping bag" className="flex flex-col">

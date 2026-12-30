@@ -79,11 +79,11 @@ export const ISO_COLLECTION = {
   headingLead: 'Find Your',
   headingAccent: 'Signature.',
   intro:
-    'Four shades. One bespoke commission. Lacquered burgundy and brushed antique gold.',
-  editEyebrow: 'SHOP THE EDIT',
-  editHeading: 'The Five Editions.',
+    'Six signature shades. One bespoke commission. Lacquered burgundy and brushed antique gold.',
+  editEyebrow: 'THE CATALOGUE',
+  editHeading: 'Six Signature Shades.',
   editIntro:
-    'Hover to reveal the shade on lips, or compose your own.',
+    'Hover any edition to reveal the shade on lips, or select to explore.',
   shades: [
     {
       id: 'signature-burgundy',
@@ -142,13 +142,43 @@ export const ISO_COLLECTION = {
       description: 'Classic blue-balanced crimson with controlled satin lustre.',
       image: '/images/iso-shade-crimson-muse.jpg',
       alt: 'ISO lipstick in Crimson Muse, classic crimson red velvet-satin shade in lacquered burgundy and antique-gold tube',
-      modelImage: '/images/iso-model-crimson-muse.jpg',
+      modelImage: '/images/products/crimson-muse/portrait.jpg',
       modelAlt: 'Editorial beauty portrait of an adult female model wearing ISO Crimson Muse classic crimson red lipstick in a sculptural black collar',
+    },
+    {
+      id: 'plum-reverie',
+      index: '05',
+      name: 'Plum Reverie',
+      shadeLabel: 'Rich Plum Berry',
+      finish: 'Velvet Satin',
+      undertone: 'Rich Plum Berry',
+      swatchHex: '#5B2340',
+      price: 3699,
+      description: 'Velvet plum-berry depth with hushed violet undertone.',
+      image: '/images/iso-shade-plum-reverie.jpg',
+      alt: 'ISO lipstick in Plum Reverie, rich plum berry velvet-satin shade in lacquered burgundy and antique-gold tube',
+      modelImage: '/images/products/plum-reverie/portrait.jpg',
+      modelAlt: 'Editorial beauty portrait of an adult female model wearing ISO Plum Reverie rich plum berry lipstick against a deep plum backdrop',
+    },
+    {
+      id: 'mocha-muse',
+      index: '06',
+      name: 'Mocha Muse',
+      shadeLabel: 'Warm Mocha Brown',
+      finish: 'Velvet Satin',
+      undertone: 'Warm Mocha Brown',
+      swatchHex: '#734739',
+      price: 3299,
+      description: 'Roasted espresso-cocoa warmth balanced for understated polish.',
+      image: '/images/iso-shade-mocha-muse.jpg',
+      alt: 'ISO lipstick in Mocha Muse, warm mocha brown velvet-satin shade in lacquered burgundy and antique-gold tube',
+      modelImage: '/images/products/mocha-muse/portrait.jpg',
+      modelAlt: 'Editorial beauty portrait of an adult female model wearing ISO Mocha Muse warm mocha brown lipstick in sunlit ivory knitwear',
     },
   ] satisfies readonly LipstickShade[],
   customEdit: {
     id: 'the-custom-edit',
-    index: '05',
+    index: 'BESPOKE',
     name: 'The Custom Edit',
     shadeLabel: 'Personalised Shade',
     finish: 'Velvet Satin',
@@ -164,7 +194,8 @@ export const ISO_COLLECTION = {
 } as const;
 
 /**
- * Authoritative five-product catalog used across Collection, Modal, and Cart pricing.
+ * Authoritative seven-entry catalog (six ready-made shades + bespoke Custom Edit)
+ * used across Collection, Product Detail Pages, Modal, and Cart pricing.
  */
 export const ISO_PRODUCTS: readonly ISOProduct[] = [
   ...ISO_COLLECTION.shades,

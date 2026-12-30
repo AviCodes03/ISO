@@ -1,10 +1,18 @@
+import { Link } from 'react-router-dom';
 import { ISO_BRAND } from '@/data/brand';
 import { ISO_FOOTER } from '@/data/campaign';
 
+const FOOTER_ROUTES = [
+  { label: 'Home', to: '/' },
+  { label: 'The ISO Difference', to: '/#the-iso-difference' },
+  { label: 'The Collection', to: '/#the-collection' },
+  { label: 'The ISO Edit', to: '/the-iso-edit' },
+  { label: 'Our Story', to: '/our-story' },
+] as const;
+
 /**
- * Phase 6 — Section 3: FOOTER
- * Restrained luxury editorial footer with dynamic copyright year,
- * functional section anchors, and clearly marked social placeholders (no invented URLs).
+ * Refined multi-page editorial footer with React Router navigation,
+ * clearly marked social placeholders (no fabricated URLs), and dynamic copyright year.
  */
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -15,13 +23,13 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-10">
           {/* Left: Wordmark & Tagline */}
           <div className="flex flex-col items-start md:col-span-5">
-            <a
-              href="#top"
+            <Link
+              to="/"
               className="font-display text-4xl font-light tracking-[0.28em] text-iso-ivory transition-opacity duration-300 hover:opacity-75 sm:text-5xl"
-              aria-label="ISO — Return to top"
+              aria-label="ISO — Home"
             >
               {ISO_BRAND.name}
-            </a>
+            </Link>
 
             <p className="mt-4 font-sans text-[0.6875rem] font-normal tracking-[0.34em] text-iso-gold uppercase">
               {ISO_BRAND.tagline}
@@ -32,7 +40,7 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Centre: Functional Internal Section Navigation */}
+          {/* Centre: Multi-page Route Navigation */}
           <nav
             aria-label="Footer navigation"
             className="flex flex-col items-start md:col-span-4 md:pl-8"
@@ -42,10 +50,10 @@ export function Footer() {
             </h2>
 
             <ul className="flex flex-col gap-3.5">
-              {ISO_FOOTER.links.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
+              {FOOTER_ROUTES.map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
                     className="group relative inline-flex py-0.5 font-sans text-xs font-light tracking-[0.22em] text-iso-ivory/75 uppercase transition-colors duration-300 hover:text-iso-ivory focus-visible:text-iso-gold"
                   >
                     <span>{link.label}</span>
@@ -53,13 +61,13 @@ export function Footer() {
                       aria-hidden="true"
                       className="absolute right-0 bottom-0 left-0 h-px origin-left scale-x-0 bg-iso-gold/80 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
                     />
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </nav>
 
-          {/* Right: Social Placeholders (no fabricated account URLs) */}
+          {/* Right: Social Placeholders (no fabricated URLs) */}
           <div className="flex flex-col items-start md:col-span-3">
             <h2 className="mb-6 font-sans text-[0.625rem] font-medium tracking-[0.3em] text-iso-gold/90 uppercase">
               {ISO_FOOTER.socialHeading}

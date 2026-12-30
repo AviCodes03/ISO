@@ -1,25 +1,24 @@
 export interface NavItem {
   label: string;
-  href: string;
+  to: string;
+  isHash?: boolean;
 }
 
 export const ISO_BRAND = {
   name: 'ISO',
   tagline: 'COLOUR THAT SPEAKS.',
   ctaLabel: 'DISCOVER THE COLLECTION',
-  ctaHref: '#the-collection',
-  shopLabel: 'SHOP THE EDIT',
+  ctaHref: '/#the-collection',
   heroEyebrow: 'NO. 01 — SIGNATURE BURGUNDY',
-  heroImage: {
-    src: '/images/iso-hero-campaign.jpg',
-    alt: 'Extreme close-up beauty editorial photograph of a model’s lower face applying deep burgundy ISO lipstick',
-  },
+  heroVideo: '/videos/iso-campaign-intro.mp4',
+  heroPoster: '/images/iso-campaign-poster.webp',
 } as const;
 
 export const ISO_NAV_ITEMS: readonly NavItem[] = [
-  { label: 'THE BRAND', href: '#the-brand' },
-  { label: 'THE COLLECTION', href: '#the-collection' },
-  { label: 'OUR STORY', href: '#our-story' },
+  { label: 'HOME', to: '/' },
+  { label: 'THE COLLECTION', to: '/#the-collection', isHash: true },
+  { label: 'THE ISO EDIT', to: '/the-iso-edit' },
+  { label: 'OUR STORY', to: '/our-story' },
 ] as const;
 
 /**

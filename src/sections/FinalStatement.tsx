@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { LUXURY_EASE } from '@/data/brand';
@@ -81,8 +82,8 @@ export function FinalStatement() {
             transition={{ duration: 0.95, delay: 0.3, ease: LUXURY_EASE }}
             className="mt-11 sm:mt-14"
           >
-            <a
-              href={ISO_FINAL_STATEMENT.ctaHref}
+            <Link
+              to="/#the-collection"
               className="group relative inline-flex items-center gap-4 pb-2.5 font-sans text-[0.6875rem] font-medium tracking-[0.26em] text-iso-ivory uppercase transition-colors duration-300 hover:text-iso-gold focus-visible:text-iso-gold sm:text-xs"
             >
               <span>{ISO_FINAL_STATEMENT.ctaLabel}</span>
@@ -99,7 +100,7 @@ export function FinalStatement() {
                 aria-hidden="true"
                 className="absolute right-0 bottom-0 left-0 h-px origin-left scale-x-0 bg-iso-gold transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
               />
-            </a>
+            </Link>
           </motion.div>
         </div>
 
