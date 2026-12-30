@@ -1,235 +1,328 @@
-import { motion } from 'framer-motion';
-import { LUXURY_EASE } from '@/data/brand';
-import { ISO_INSPIRATION, ISO_MEANING } from '@/data/ourStoryPage';
-import { ISO_STORY } from '@/data/story';
-import { BrandPhilosophy } from '@/sections/BrandPhilosophy';
-import { ProductFeatures } from '@/sections/ProductFeatures';
-import { FinalStatement } from '@/sections/FinalStatement';
-import { ParallaxFrame } from '@/components/ParallaxFrame';
+import { useEffect, useRef } from 'react';
+import { gsap } from '@/animations/gsapConfig';
+
+const DEFINING_PILLARS = [
+  {
+    index: '01',
+    title: 'INDIVIDUALITY',
+    line: 'Every shade tells a different story.',
+  },
+  {
+    index: '02',
+    title: 'EXPRESSION',
+    line: 'Beauty without boundaries.',
+  },
+  {
+    index: '03',
+    title: 'CRAFT',
+    line: 'Attention to every detail.',
+  },
+] as const;
+
+const PHILOSOPHY_PARAGRAPHS = [
+  'ISO was imagined around a simple belief: beauty should be an expression of individuality.',
+  'We celebrate colour, creativity and the confidence to make every shade your own.',
+  'Every shade tells a story. Every expression is personal. And every colour has a voice.',
+] as const;
 
 /**
- * /our-story — Complete dedicated editorial brand story page.
- * Flow:
- *   1. Introductory editorial hero (wide wine & ivory campaign plate)
- *   2. Brand Philosophy (preserved verbatim with supplied model portrait)
- *   3. The Meaning Behind ISO (I · S · O typographic triptych)
- *   4. Brand Inspiration (texture, light & lacquer study)
- *   5. A Study in Burgundy (six-panel campaign collage)
- *   6. Final Statement + link back to The Collection
+ * /our-story — Concise luxury fashion-house brand identity page.
+ *   01. The House of ISO (Warm Blush hero, oversized ISO watermark, central portrait)
+ *   02. Our Philosophy (spacious Warm Ivory manifesto)
+ *   03. What Defines ISO (three-column editorial Deep Burgundy band)
+ *   04. Closing Signature (ISO — Colour That Speaks.)
  */
 export function OurStoryPage() {
+  const pageRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root) {
+      return;
+    }
+
+    document.title = 'Our Story — ISO';
+
+    const mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        // 1. Staged Creative Hero Sequence: Giant ISO -> Model Cutout -> Asymmetric Copy
+        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+        heroTl
+          .from(
+            '[data-story-watermark]',
+            { opacity: 0, y: 64, duration: 1.3, ease: 'power3.out', clearProps: 'transform,opacity' },
+            0.05,
+          )
+          .from(
+            '[data-story-portrait]',
+            { opacity: 0, scale: 1.05, y: 24, duration: 1.25, ease: 'power2.out', clearProps: 'transform,opacity' },
+            0.38,
+          )
+          .from(
+            '[data-story-hero-text]',
+            { opacity: 0, y: 18, duration: 0.9, stagger: 0.14, clearProps: 'transform,opacity' },
+            0.82,
+          )
+          .from(
+            '[data-story-scroll]',
+            { opacity: 0, y: 8, duration: 0.75, clearProps: 'transform,opacity' },
+            1.28,
+          );
+
+        // 2. Subtle counter-parallax across giant letters & transparent portrait
+        const heroSection = root.querySelector<HTMLElement>('[data-story-hero]');
+        if (heroSection) {
+          gsap.to('[data-story-watermark]', {
+            yPercent: -11,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroSection,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 0.65,
+            },
+          });
+
+          gsap.to('[data-story-portrait-wrap]', {
+            yPercent: 5,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroSection,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 0.55,
+            },
+          });
+        }
+
+        // 3. Restrained scroll reveals for Philosophy, Pillars, and Signature
+        gsap.utils.toArray<HTMLElement>('[data-story-reveal]').forEach((el) => {
+          gsap.from(el, {
+            opacity: 0,
+            y: 22,
+            duration: 0.9,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 86%',
+              once: true,
+            },
+          });
+        });
+      }, root);
+
+      return () => ctx.revert();
+    });
+
+    return () => {
+      mm.revert();
+      document.title = 'ISO — Colour That Speaks.';
+    };
+  }, []);
+
   return (
-    <main id="main-content" className="relative w-full bg-iso-burgundy text-iso-ivory">
-      {/* 1. Introductory Editorial Hero */}
+    <main ref={pageRef} id="main-content" className="relative w-full overflow-x-clip bg-[#F4EEE7] text-[#292521]">
+      {/* SECTION 01 — THE HOUSE OF ISO (Creative Layered Typographic Hero) */}
       <section
         id="our-story"
+        data-story-hero=""
         aria-labelledby="our-story-page-heading"
-        className="relative w-full overflow-x-clip bg-iso-burgundy px-6 pt-32 pb-20 sm:px-10 sm:pt-40 sm:pb-28 lg:px-14"
+        className="relative flex h-[108svh] min-h-[680px] w-full flex-col justify-between overflow-hidden bg-[#EAD0CB] pt-16 text-[#35121F] sm:pt-[4.5rem]"
       >
+        {/* Subtle tonal blush-ivory depth */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_25%,rgba(116,45,66,0.44)_0%,rgba(44,16,27,0)_62%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_46%,rgba(244,238,231,0.62)_0%,rgba(234,208,203,0)_56%),radial-gradient(ellipse_at_8%_88%,rgba(214,164,160,0.48)_0%,rgba(234,208,203,0)_52%),radial-gradient(ellipse_at_94%_14%,rgba(124,53,74,0.12)_0%,rgba(234,208,203,0)_48%)]"
         />
 
-        <div className="relative z-10 mx-auto max-w-[1440px]">
-          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <div className="mb-6 flex items-center gap-4">
-                <motion.span
-                  aria-hidden="true"
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.85, ease: LUXURY_EASE }}
-                  className="h-px w-10 origin-left bg-iso-gold"
-                />
-                <span className="font-sans text-[0.6875rem] font-normal tracking-[0.3em] text-iso-gold uppercase">
-                  {ISO_STORY.eyebrow}
-                </span>
-              </div>
+        {/* LAYER 1: Oversized translucent ISO carefully centred behind the model */}
+        <span
+          data-story-watermark=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center font-display text-[clamp(16rem,56vw,52rem)] font-light leading-[0.74] tracking-[0.06em] whitespace-nowrap text-[#C48B8E]/[0.32] select-none will-change-transform"
+        >
+          ISO
+        </span>
 
-              <motion.h1
-                id="our-story-page-heading"
-                initial={{ opacity: 0, y: 22 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.05, ease: LUXURY_EASE }}
-                className="font-display text-[clamp(3.15rem,6.8vw,6rem)] font-light leading-[0.99] tracking-[-0.02em] text-iso-ivory"
-              >
-                {ISO_STORY.headingLead}{' '}
-                <span className="italic font-light text-iso-rose">
-                  {ISO_STORY.headingAccent}
-                </span>
-              </motion.h1>
-            </div>
-
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.16, ease: LUXURY_EASE }}
-              className="max-w-[24rem] border-l border-iso-ivory/20 pl-5 font-sans text-xs font-light tracking-[0.14em] leading-[1.9] text-iso-ivory/74 uppercase lg:col-span-4 lg:mb-3 lg:justify-self-end"
+        {/* Prominent Centred Editorial Brand Title Above the Model's Head */}
+        <div
+          data-story-hero-text=""
+          className="relative z-20 mx-auto flex shrink-0 flex-col items-center px-6 pt-2 pb-3 text-center sm:pt-3 sm:pb-4"
+        >
+          <div className="flex items-center gap-4 sm:gap-6">
+            <span aria-hidden="true" className="hidden h-px w-10 bg-[#C5A46D]/75 sm:block" />
+            <h1
+              id="our-story-page-heading"
+              className="font-display text-[clamp(1.75rem,3.6vw,3.15rem)] font-normal leading-none tracking-[0.2em] text-[#35121F] uppercase sm:tracking-[0.24em]"
             >
-              “{ISO_STORY.manifesto.quote}”
-            </motion.p>
+              The House of<span className="sr-only"> ISO</span>
+            </h1>
+            <span aria-hidden="true" className="hidden h-px w-10 bg-[#C5A46D]/75 sm:block" />
           </div>
-
-          {/* Sweeping 16:9 Campaign Plate */}
-          <motion.figure
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.15, delay: 0.12, ease: LUXURY_EASE }}
-            className="mt-12 w-full sm:mt-16"
-          >
-            <ParallaxFrame
-              offsetPercent={4}
-              className="aspect-[4/3] w-full border border-iso-ivory/10 bg-iso-burgundy sm:aspect-[16/9]"
-            >
-              <img
-                src={ISO_STORY.image.src}
-                alt={ISO_STORY.image.alt}
-                loading="eager"
-                decoding="async"
-                className="h-full w-full object-cover object-[68%_22%] sm:object-center"
-              />
-            </ParallaxFrame>
-            <figcaption className="mt-4 flex items-center justify-between border-t border-iso-ivory/12 pt-3 font-sans text-[0.625rem] tracking-[0.24em] text-iso-ivory/50 uppercase">
-              <span>{ISO_STORY.image.caption}</span>
-              <span className="text-iso-gold/85">{ISO_STORY.image.archiveTag}</span>
-            </figcaption>
-          </motion.figure>
         </div>
-      </section>
 
-      {/* 2. Brand Philosophy (preserved verbatim) */}
-      <BrandPhilosophy />
-
-      {/* 3. The Meaning Behind ISO */}
-      <section
-        aria-labelledby="meaning-heading"
-        className="relative w-full overflow-x-clip bg-iso-burgundy py-24 text-iso-ivory sm:py-32 lg:py-36"
-      >
+        {/* LAYER 2: Larger Transparent Model Cutout (guaranteed clear below heading) */}
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-iso-gold/30"
-        />
+          data-story-portrait-wrap=""
+          className="pointer-events-none relative z-10 flex min-h-0 w-full flex-1 items-end justify-center will-change-transform"
+        >
+          <img
+            data-story-portrait=""
+            src="/images/iso-our-story-cutout.png"
+            alt="Editorial portrait cutout of an adult female model in diagonal sunlight wearing deep matte burgundy lipstick and gold jewellery"
+            loading="eager"
+            decoding="async"
+            draggable={false}
+            className="h-full max-h-[960px] w-auto max-w-none object-contain object-bottom drop-shadow-[0_26px_60px_rgba(53,18,31,0.22)] select-none will-change-transform"
+          />
+        </div>
 
-        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
-          <div className="max-w-2xl">
-            <div className="mb-6 flex items-center gap-4">
-              <span aria-hidden="true" className="h-px w-8 bg-iso-gold/80" />
-              <span className="font-sans text-[0.6875rem] tracking-[0.3em] text-iso-gold uppercase">
-                {ISO_MEANING.eyebrow}
-              </span>
-            </div>
+        {/* LAYER 3: Balanced Left & Right Supporting Editorial Typography */}
+        <div className="pointer-events-none absolute inset-0 z-20 mx-auto w-full max-w-[1520px] px-6 sm:px-10 lg:px-14">
+          {/* Left Asymmetric Statement */}
+          <p
+            data-story-hero-text=""
+            className="absolute bottom-16 left-6 flex flex-col text-left font-display text-[clamp(1.75rem,3.5vw,3.35rem)] font-light leading-[0.98] tracking-[0.04em] text-[#35121F] uppercase sm:bottom-20 sm:left-10 lg:bottom-[20%] lg:left-14"
+          >
+            <span>Beauty Is</span>
+            <span className="pl-5 italic text-[#7C354A] sm:pl-10 lg:pl-14">
+              An Expression.
+            </span>
+          </p>
 
-            <h2
-              id="meaning-heading"
-              className="font-display text-[clamp(2.65rem,5vw,4.5rem)] font-light leading-[1.03] text-iso-ivory"
-            >
-              {ISO_MEANING.headingLead}{' '}
-              <span className="italic font-light text-iso-rose">
-                {ISO_MEANING.headingAccent}
-              </span>
-            </h2>
-
-            <p className="mt-6 font-sans text-[0.9375rem] font-light leading-[1.82] text-iso-ivory/74 sm:text-base">
-              {ISO_MEANING.intro}
+          {/* Right Poetic Counterweight (Desktop & Tablet) */}
+          <div
+            data-story-hero-text=""
+            className="absolute right-6 top-[46%] hidden max-w-[14rem] flex-col items-end text-right md:flex lg:right-14 lg:top-[50%]"
+          >
+            <span aria-hidden="true" className="mb-3 h-px w-10 bg-[#C5A46D]" />
+            <p className="font-display text-2xl font-light italic leading-[1.25] text-[#35121F] lg:text-[1.75rem]">
+              Colour is its language.
             </p>
           </div>
 
-          <div className="mt-16 grid grid-cols-1 gap-12 border-t border-iso-ivory/15 pt-12 md:grid-cols-3 md:gap-10">
-            {ISO_MEANING.letters.map((item, idx) => (
-              <motion.div
-                key={item.letter}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.85, delay: idx * 0.1, ease: LUXURY_EASE }}
-                className="flex flex-col items-start"
-              >
-                <span className="font-display text-7xl font-light leading-none text-iso-gold/90 sm:text-8xl">
-                  {item.letter}
-                </span>
-                <h3 className="mt-4 font-display text-3xl font-light italic text-iso-ivory">
-                  {item.word}
-                </h3>
-                <p className="mt-3 max-w-[20rem] font-sans text-sm font-light leading-[1.78] text-iso-ivory/72">
-                  {item.note}
-                </p>
-              </motion.div>
+          {/* Mobile Supporting Line tucked cleanly beneath statement */}
+          <p
+            data-story-hero-text=""
+            className="absolute bottom-7 left-6 font-display text-lg font-light italic text-[#7C354A] sm:bottom-10 sm:left-10 md:hidden"
+          >
+            Colour is its language.
+          </p>
+        </div>
+
+        {/* Minimal vertical scroll cue at bottom-right */}
+        <div
+          data-story-scroll=""
+          aria-hidden="true"
+          className="pointer-events-none absolute right-6 bottom-7 z-20 flex justify-center sm:right-10 lg:right-14"
+        >
+          <span className="h-11 w-px bg-[linear-gradient(180deg,rgba(53,18,31,0.58)_0%,rgba(53,18,31,0)_100%)]" />
+        </div>
+      </section>
+
+      {/* SECTION 02 — OUR PHILOSOPHY (Warm Ivory #F4EEE7) */}
+      <section
+        aria-labelledby="philosophy-heading"
+        className="w-full bg-[#F4EEE7] py-28 text-[#292521] sm:py-36 lg:py-40"
+      >
+        <div
+          data-story-reveal=""
+          className="mx-auto flex w-full max-w-[920px] flex-col items-center px-6 text-center sm:px-10"
+        >
+          <div className="mb-6 flex items-center gap-4">
+            <span aria-hidden="true" className="h-px w-8 bg-[#C5A46D]" />
+            <span className="font-sans text-[0.625rem] font-medium tracking-[0.34em] text-[#7C354A] uppercase">
+              Our Philosophy
+            </span>
+            <span aria-hidden="true" className="h-px w-8 bg-[#C5A46D]" />
+          </div>
+
+          <h2
+            id="philosophy-heading"
+            className="font-display text-[clamp(2.6rem,5.4vw,4.75rem)] font-light leading-[1.03] tracking-[0.06em] text-[#35121F] uppercase"
+          >
+            Colour That Speaks.
+          </h2>
+
+          <div className="mt-10 flex max-w-[38rem] flex-col gap-5 font-sans text-[0.9375rem] font-light leading-[1.9] text-[#292521]/80 sm:text-base">
+            {PHILOSOPHY_PARAGRAPHS.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. Brand Inspiration */}
+      {/* SECTION 03 — WHAT DEFINES ISO (Deep Burgundy #35121F) */}
       <section
-        aria-labelledby="inspiration-heading"
-        className="relative w-full overflow-x-clip bg-iso-ivory py-24 text-iso-burgundy sm:py-32 lg:py-36"
+        aria-labelledby="defines-iso-heading"
+        className="relative w-full bg-[#35121F] py-24 text-[#F4EEE7] sm:py-28 lg:py-32"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-iso-gold/30"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[#C5A46D]/30"
         />
 
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-14 px-6 sm:px-10 lg:grid-cols-12 lg:px-14">
-          <motion.figure
-            initial={{ opacity: 0, y: 26 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 1.05, ease: LUXURY_EASE }}
-            className="lg:col-span-5"
-          >
-            <ParallaxFrame offsetPercent={3.5} className="aspect-[3/4] w-full bg-iso-burgundy/5">
-              <img
-                src={ISO_INSPIRATION.image.src}
-                alt={ISO_INSPIRATION.image.alt}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover object-center"
-              />
-            </ParallaxFrame>
-            <figcaption className="mt-4 flex items-center justify-between border-t border-iso-burgundy/15 pt-3 font-sans text-[0.625rem] tracking-[0.24em] text-iso-burgundy/55 uppercase">
-              <span>{ISO_INSPIRATION.image.caption}</span>
-              <span className="text-iso-gold">ISO</span>
-            </figcaption>
-          </motion.figure>
-
-          <div className="flex flex-col items-start lg:col-span-6 lg:col-start-7">
-            <div className="mb-6 flex items-center gap-4">
-              <span aria-hidden="true" className="h-px w-8 bg-iso-gold" />
-              <span className="font-sans text-[0.6875rem] font-medium tracking-[0.3em] text-iso-wine uppercase">
-                {ISO_INSPIRATION.eyebrow}
-              </span>
-            </div>
-
+        <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-10 lg:px-14">
+          <div data-story-reveal="" className="mb-14 flex items-center gap-4 lg:mb-16">
+            <span aria-hidden="true" className="h-px w-8 bg-[#C5A46D]" />
             <h2
-              id="inspiration-heading"
-              className="font-display text-[clamp(2.65rem,5vw,4.5rem)] font-light leading-[1.03] text-iso-burgundy"
+              id="defines-iso-heading"
+              className="font-sans text-[0.6875rem] font-medium tracking-[0.34em] text-[#C5A46D] uppercase"
             >
-              {ISO_INSPIRATION.headingLead}{' '}
-              <span className="italic font-light text-iso-wine">
-                {ISO_INSPIRATION.headingAccent}
-              </span>
+              What Defines ISO
             </h2>
+          </div>
 
-            <div className="mt-8 flex max-w-[32rem] flex-col gap-5">
-              {ISO_INSPIRATION.copy.map((line) => (
-                <p
-                  key={line}
-                  className="font-sans text-[0.9375rem] font-light leading-[1.82] text-iso-burgundy/80 sm:text-base"
-                >
-                  {line}
+          <div className="grid grid-cols-1 divide-y divide-[#F4EEE7]/14 md:grid-cols-3 md:divide-x md:divide-y-0">
+            {DEFINING_PILLARS.map((pillar, idx) => (
+              <div
+                key={pillar.index}
+                data-story-reveal=""
+                className={`flex flex-col py-9 md:py-2 ${
+                  idx === 0
+                    ? 'md:pr-10'
+                    : idx === 1
+                      ? 'md:px-10'
+                      : 'md:pl-10'
+                }`}
+              >
+                <span className="font-display text-4xl font-light italic leading-none text-[#C5A46D] sm:text-5xl">
+                  {pillar.index}
+                </span>
+                <h3 className="mt-5 font-sans text-[0.75rem] font-medium tracking-[0.3em] text-[#F4EEE7] uppercase">
+                  {pillar.title}
+                </h3>
+                <p className="mt-3 font-display text-2xl font-light italic leading-[1.35] text-[#D6A4A0]">
+                  {pillar.line}
                 </p>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 5. Six-Panel Burgundy Campaign Collage (preserved verbatim) */}
-      <ProductFeatures />
-
-      {/* 6. Closing Statement & Link Back to The Collection */}
-      <FinalStatement />
+      {/* CLOSING — Minimal Brand Signature (Warm Ivory #F4EEE7) */}
+      <section
+        aria-label="ISO brand signature"
+        className="w-full bg-[#F4EEE7] py-24 text-center text-[#35121F] sm:py-28 lg:py-32"
+      >
+        <div
+          data-story-reveal=""
+          className="mx-auto flex flex-col items-center px-6"
+        >
+          <span className="font-display text-[clamp(3.6rem,8vw,6.25rem)] font-light leading-none tracking-[0.26em] text-[#35121F]">
+            ISO
+          </span>
+          <span aria-hidden="true" className="my-5 h-px w-10 bg-[#C5A46D]" />
+          <p className="font-sans text-[0.6875rem] font-normal tracking-[0.36em] text-[#7C354A] uppercase">
+            Colour That Speaks.
+          </p>
+        </div>
+      </section>
     </main>
   );
 }
