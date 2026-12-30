@@ -10,6 +10,7 @@ import { HomePage } from '@/pages/HomePage';
 import { OurStoryPage } from '@/pages/OurStoryPage';
 import { IsoEditPage } from '@/pages/IsoEditPage';
 import { ProductDetailPage } from '@/pages/ProductDetailPage';
+import { CollectionPage } from '@/pages/CollectionPage';
 
 export function App() {
   return (
@@ -32,6 +33,7 @@ export function App() {
 
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/collection" element={<CollectionPage />} />
             <Route path="/our-story" element={<OurStoryPage />} />
             <Route path="/the-iso-edit" element={<IsoEditPage />} />
             <Route path="/product/:slug" element={<ProductDetailPage />} />

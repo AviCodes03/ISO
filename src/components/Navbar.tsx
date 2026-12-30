@@ -1,20 +1,105 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, ShoppingBag, X } from 'lucide-react';
-import { ISO_BRAND, ISO_NAV_ITEMS, LUXURY_EASE } from '@/data/brand';
-import { useScrolled } from '@/hooks/useScrolled';
+import { ISO_BRAND, LUXURY_EASE } from '@/data/brand';
 import { useCart } from '@/hooks/useCart';
 
+const MOBILE_NAV_LINKS = [
+  { label: 'Home', to: '/', isHash: false },
+  { label: 'The ISO Edit', to: '/the-iso-edit', isHash: false },
+  { label: 'Collection', to: '/#the-collection', isHash: true },
+  { label: 'Our Story', to: '/our-story', isHash: false },
+] as const;
+
 /**
- * Compact luxury multi-page navigation bar.
- * Left: ISO wordmark | Centre: HOME, THE COLLECTION, THE ISO EDIT, OUR STORY | Right: Bag + count.
+ * Inspect the visual layer directly behind the top navigation bar so transparent
+ * text/icons automatically switch between ivory (dark surfaces) and deep burgundy
+ * (ivory surfaces) without adding any background bar, border, or shadow.
+ */
+function sampleDarkInkAtHeader(): boolean {
+  if (typeof window === 'undefined' || typeof document.elementsFromPoint !== 'function') {
+    return false;
+  }
+
+  const x = Math.floor(window.innerWidth / 2);
+  const y = 24;
+  const stack = document.elementsFromPoint(x, y);
+
+  for (const el of stack) {
+    if (el.closest('header') || el.closest('#mobile-navigation')) {
+      continue;
+    }
+
+    // Full-bleed campaign photography & hero video always use ivory ink
+    if (el.tagName === 'IMG' || el.tagName === 'VIDEO' || el.tagName === 'CANVAS') {
+      return false;
+    }
+
+    // Ignore decorative gradient overlay divs inside full-bleed dark sections
+    const style = window.getComputedStyle(el);
+    const bg = style.backgroundColor;
+    const match = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+    if (!match) {
+      continue;
+    }
+
+    const alpha = match[4] !== undefined ? parseFloat(match[4]) : 1;
+    if (alpha < 0.5) {
+      continue;
+    }
+
+    const r = Number(match[1]);
+    const g = Number(match[2]);
+    const b = Number(match[3]);
+    const luminance = 0.299 * r + 0.587 * g + 0.114 * b;
+    return luminance > 165;
+  }
+
+  return false;
+}
+
+/**
+ * Discreet, compact, always-visible transparent editorial navigation bar.
+ * Left: ISO + THE ISO EDIT | Right: COLLECTION + OUR STORY + Shopping Bag.
  */
 export function Navbar() {
-  const isScrolled = useScrolled(36);
   const { pathname, hash } = useLocation();
   const { itemCount, openBag } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isOverLightSurface, setIsOverLightSurface] = useState(false);
+
+  const updateSurfaceContrast = useCallback(() => {
+    setIsOverLightSurface(sampleDarkInkAtHeader());
+  }, []);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const scheduleCheck = () => {
+      if (rafId) {
+        return;
+      }
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateSurfaceContrast();
+      });
+    };
+
+    // Initial check after route render settles
+    const timer = window.setTimeout(updateSurfaceContrast, 90);
+    window.addEventListener('scroll', scheduleCheck, { passive: true });
+    window.addEventListener('resize', scheduleCheck, { passive: true });
+
+    return () => {
+      window.clearTimeout(timer);
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener('scroll', scheduleCheck);
+      window.removeEventListener('resize', scheduleCheck);
+    };
+  }, [pathname, hash, updateSurfaceContrast]);
 
   useEffect(() => {
     if (!mobileMenuOpen) {
@@ -38,6 +123,7 @@ export function Navbar() {
   }, [mobileMenuOpen]);
 
   const closeMenu = () => setMobileMenuOpen(false);
+  const useDarkInk = isOverLightSurface && !mobileMenuOpen;
 
   const isNavActive = (to: string, isHash?: boolean) => {
     if (isHash) {
@@ -49,60 +135,70 @@ export function Navbar() {
     return pathname === to;
   };
 
+  const linkClass = (active: boolean) =>
+    `group relative inline-flex shrink-0 items-center whitespace-nowrap py-1.5 font-sans text-[0.6rem] font-normal tracking-[0.22em] uppercase transition-colors duration-300 ${
+      useDarkInk
+        ? active
+          ? 'text-iso-burgundy'
+          : 'text-iso-burgundy/75 hover:text-iso-burgundy'
+        : active
+          ? 'text-iso-ivory'
+          : 'text-iso-ivory/82 hover:text-iso-ivory'
+    }`;
+
   return (
     <>
       <motion.header
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.75, delay: 0.1, ease: LUXURY_EASE }}
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          isScrolled && !mobileMenuOpen
-            ? 'border-b border-iso-ivory/10 bg-iso-burgundy/85 backdrop-blur-md'
-            : 'border-b border-transparent bg-transparent'
-        }`}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.65, ease: LUXURY_EASE }}
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 w-full bg-transparent"
       >
-        <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between px-6 sm:px-10 lg:h-[4.5rem] lg:px-14">
-          {/* Left: Brand Wordmark */}
-          <Link
-            to="/"
-            onClick={closeMenu}
-            className="font-display text-2xl font-light tracking-[0.28em] text-iso-ivory transition-opacity duration-300 hover:opacity-75"
-            aria-label="ISO — Home"
-          >
-            {ISO_BRAND.name}
-          </Link>
+        <div className="mx-auto flex h-12 w-full max-w-[1600px] items-center justify-between gap-4 px-5 sm:h-[3.25rem] sm:px-8 lg:px-10">
+          {/* Left: ISO + THE ISO EDIT */}
+          <div className="pointer-events-auto flex min-w-0 items-center gap-6 lg:gap-7">
+            <Link
+              to="/"
+              onClick={closeMenu}
+              className={`shrink-0 py-1 font-display text-[1.2rem] font-light tracking-[0.26em] transition-colors duration-300 hover:opacity-75 sm:text-[1.35rem] ${
+                useDarkInk ? 'text-iso-burgundy' : 'text-iso-ivory'
+              }`}
+              aria-label="ISO — Home"
+            >
+              {ISO_BRAND.name}
+            </Link>
 
-          {/* Centre: Compact Primary Navigation (Desktop) */}
-          <nav
-            aria-label="Primary navigation"
-            className="hidden items-center gap-9 lg:flex xl:gap-11"
-          >
-            {ISO_NAV_ITEMS.map((item) => {
-              const active = isNavActive(item.to, item.isHash);
-              return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className={`group relative inline-flex items-center py-1 font-sans text-[0.65rem] font-normal tracking-[0.24em] uppercase transition-colors duration-300 ${
-                    active ? 'text-iso-ivory' : 'text-iso-ivory/80 hover:text-iso-ivory'
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className={`absolute right-0 bottom-0 left-0 h-px origin-left bg-iso-gold/85 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      active
-                        ? 'scale-x-100'
-                        : 'scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100'
-                    }`}
-                  />
-                </Link>
-              );
-            })}
-          </nav>
+            <nav aria-label="Left navigation" className="hidden items-center lg:flex">
+              <Link
+                to="/the-iso-edit"
+                className={linkClass(isNavActive('/the-iso-edit'))}
+              >
+                The ISO Edit
+              </Link>
+            </nav>
+          </div>
 
-          {/* Right: Live Shopping Bag + Mobile Menu Trigger */}
-          <div className="flex items-center gap-4 sm:gap-5">
+          {/* Right: COLLECTION + OUR STORY + Shopping Bag + Mobile Menu Trigger */}
+          <div className="pointer-events-auto flex shrink-0 items-center gap-4 sm:gap-5 lg:gap-7">
+            <nav
+              aria-label="Right navigation"
+              className="hidden items-center gap-6 lg:flex lg:gap-7"
+            >
+              <Link
+                to="/#the-collection"
+                className={linkClass(isNavActive('/#the-collection', true))}
+              >
+                Collection
+              </Link>
+
+              <Link
+                to="/our-story"
+                className={linkClass(isNavActive('/our-story'))}
+              >
+                Our Story
+              </Link>
+            </nav>
+
             <button
               type="button"
               onClick={() => {
@@ -110,17 +206,25 @@ export function Navbar() {
                 openBag();
               }}
               aria-label={`Open shopping bag, ${itemCount} ${itemCount === 1 ? 'item' : 'items'}`}
-              className="relative inline-flex h-9 items-center gap-1.5 px-1 text-iso-ivory/90 transition-colors duration-300 hover:text-iso-gold"
+              className={`inline-flex h-8 shrink-0 items-center gap-1 px-1 transition-colors duration-300 hover:text-iso-gold ${
+                useDarkInk ? 'text-iso-burgundy/88' : 'text-iso-ivory/90'
+              }`}
             >
-              <ShoppingBag className="h-[1.0625rem] w-[1.0625rem]" strokeWidth={1.25} aria-hidden="true" />
-              <span
+              <ShoppingBag
+                className="h-[0.95rem] w-[0.95rem]"
+                strokeWidth={1.3}
                 aria-hidden="true"
-                className={`inline-flex min-w-[1rem] items-center justify-center font-sans text-[0.625rem] font-medium tracking-[0.04em] transition-colors duration-300 ${
-                  itemCount > 0 ? 'text-iso-gold' : 'text-iso-ivory/55'
-                }`}
-              >
-                {itemCount}
-              </span>
+              />
+              {itemCount > 0 && (
+                <span
+                  aria-hidden="true"
+                  className={`inline-flex min-w-[0.8rem] items-center justify-center font-sans text-[0.6rem] font-medium tracking-[0.02em] transition-colors duration-300 ${
+                    useDarkInk ? 'text-iso-wine' : 'text-iso-gold'
+                  }`}
+                >
+                  {itemCount}
+                </span>
+              )}
             </button>
 
             <button
@@ -129,12 +233,14 @@ export function Navbar() {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="inline-flex h-9 w-9 items-center justify-center text-iso-ivory transition-colors duration-300 hover:text-iso-gold lg:hidden"
+              className={`inline-flex h-8 w-8 items-center justify-center transition-colors duration-300 hover:text-iso-gold lg:hidden ${
+                useDarkInk ? 'text-iso-burgundy' : 'text-iso-ivory'
+              }`}
             >
               {mobileMenuOpen ? (
-                <X className="h-5 w-5" strokeWidth={1.25} />
+                <X className="h-[1.1rem] w-[1.1rem]" strokeWidth={1.25} />
               ) : (
-                <Menu className="h-5 w-5" strokeWidth={1.25} />
+                <Menu className="h-[1.1rem] w-[1.1rem]" strokeWidth={1.25} />
               )}
             </button>
           </div>
@@ -152,8 +258,8 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: LUXURY_EASE }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-iso-burgundy px-6 pt-28 pb-12 sm:px-10 lg:hidden"
+            transition={{ duration: 0.35, ease: LUXURY_EASE }}
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-iso-burgundy px-6 pt-24 pb-12 sm:px-10 lg:hidden"
           >
             <div
               aria-hidden="true"
@@ -161,17 +267,17 @@ export function Navbar() {
             />
 
             <nav aria-label="Mobile primary navigation" className="relative z-10 flex flex-col gap-6 pt-6">
-              {ISO_NAV_ITEMS.map((item, index) => {
+              {MOBILE_NAV_LINKS.map((item, index) => {
                 const active = isNavActive(item.to, item.isHash);
                 return (
                   <motion.div
                     key={item.to}
-                    initial={{ opacity: 0, y: 18 }}
+                    initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
+                    exit={{ opacity: 0, y: 8 }}
                     transition={{
-                      duration: 0.5,
-                      delay: 0.06 + index * 0.06,
+                      duration: 0.45,
+                      delay: 0.05 + index * 0.05,
                       ease: LUXURY_EASE,
                     }}
                   >
@@ -192,7 +298,7 @@ export function Navbar() {
                 initial={{ opacity: 0, scaleX: 0 }}
                 animate={{ opacity: 1, scaleX: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.5, delay: 0.3, ease: LUXURY_EASE }}
+                transition={{ duration: 0.45, delay: 0.25, ease: LUXURY_EASE }}
                 className="my-2 h-px w-14 origin-left bg-iso-gold/60"
                 aria-hidden="true"
               />
@@ -203,10 +309,10 @@ export function Navbar() {
                   closeMenu();
                   openBag();
                 }}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 8 }}
-                transition={{ duration: 0.5, delay: 0.34, ease: LUXURY_EASE }}
+                transition={{ duration: 0.45, delay: 0.28, ease: LUXURY_EASE }}
                 className="inline-flex w-fit items-center gap-3 font-sans text-xs font-medium tracking-[0.26em] text-iso-gold uppercase transition-colors duration-300 hover:text-iso-ivory"
               >
                 <ShoppingBag className="h-4 w-4" strokeWidth={1.25} />
@@ -218,7 +324,7 @@ export function Navbar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.5, delay: 0.38, ease: LUXURY_EASE }}
+              transition={{ duration: 0.45, delay: 0.32, ease: LUXURY_EASE }}
               className="relative z-10 border-t border-iso-ivory/15 pt-6"
             >
               <p className="font-sans text-[0.6875rem] tracking-[0.28em] text-iso-ivory/60 uppercase">

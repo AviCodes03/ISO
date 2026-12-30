@@ -5,11 +5,12 @@
 /* -------------------------------------------------------------------------- */
 @theme {
   /* Brand Palette */
-  --color-iso-burgundy: #2C101B;
-  --color-iso-wine: #742D42;
-  --color-iso-rose: #C47D83;
-  --color-iso-ivory: #F5EEE7;
-  --color-iso-gold: #C6A46A;
+  --color-iso-burgundy: #35121F;
+  --color-iso-wine: #7C354A;
+  --color-iso-rose: #D6A4A0;
+  --color-iso-ivory: #F4EEE7;
+  --color-iso-gold: #C5A46D;
+  --color-iso-charcoal: #292521;
 
   /* Typography */
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -24,11 +25,12 @@
 /*  CSS Custom Properties                                                     */
 /* -------------------------------------------------------------------------- */
 :root {
-  --iso-burgundy: #2C101B;
-  --iso-wine: #742D42;
-  --iso-rose: #C47D83;
-  --iso-ivory: #F5EEE7;
-  --iso-gold: #C6A46A;
+  --iso-burgundy: #35121F;
+  --iso-wine: #7C354A;
+  --iso-rose: #D6A4A0;
+  --iso-ivory: #F4EEE7;
+  --iso-gold: #C5A46D;
+  --iso-charcoal: #292521;
 
   /* Semantic surfaces & text */
   --iso-bg-primary: var(--iso-burgundy);

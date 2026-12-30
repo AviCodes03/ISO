@@ -620,16 +620,16 @@ export function ISODifference() {
           }}
           className={`flex max-w-[20.5rem] flex-col ${isLeft ? 'items-end pr-6' : 'items-start pl-6'}`}
         >
-          <span className="font-display text-5xl font-light leading-none tracking-[0.06em] text-iso-gold/92 xl:text-6xl">
+          <span className="font-display text-5xl font-light leading-none tracking-[0.06em] text-iso-gold xl:text-6xl">
             {stage.index}
           </span>
-          <h3 className="mt-2 font-display text-[1.85rem] font-light italic leading-[1.08] text-iso-ivory xl:text-[2.15rem]">
+          <h3 className="mt-2 font-display text-[1.85rem] font-light italic leading-[1.08] text-iso-burgundy xl:text-[2.15rem]">
             {stage.title}
           </h3>
-          <span className="mt-1.5 font-sans text-[0.5625rem] font-medium tracking-[0.26em] text-iso-rose/90 uppercase">
+          <span className="mt-1.5 font-sans text-[0.5625rem] font-medium tracking-[0.26em] text-iso-wine uppercase">
             {stage.subtitle}
           </span>
-          <p className="mt-3 font-sans text-[0.8125rem] font-light leading-[1.72] text-iso-ivory/72 xl:text-[0.875rem]">
+          <p className="mt-3 font-sans text-[0.8125rem] font-light leading-[1.72] text-iso-charcoal/78 xl:text-[0.875rem]">
             {stage.description}
           </p>
         </div>
@@ -639,7 +639,7 @@ export function ISODifference() {
             ref={(el) => {
               lineRefs.current[index] = el;
             }}
-            className={`h-px w-full bg-iso-gold/70 ${isLeft ? 'origin-right' : 'origin-left'}`}
+            className={`h-px w-full bg-iso-gold/80 ${isLeft ? 'origin-right' : 'origin-left'}`}
           />
           <span
             ref={(el) => {
@@ -698,17 +698,17 @@ export function ISODifference() {
       ref={sectionRef}
       id="the-iso-difference"
       aria-labelledby="iso-difference-heading"
-      className="relative w-full overflow-x-clip bg-iso-burgundy text-iso-ivory"
+      className="relative w-full overflow-x-clip bg-iso-ivory text-iso-charcoal"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-iso-gold/30"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-iso-gold/40"
       />
 
-      {/* Ambient deep wine studio lighting */}
+      {/* Soft warm dusty-rose studio halo behind the lacquered burgundy lipstick */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_52%,rgba(116,45,66,0.44)_0%,rgba(44,16,27,0)_56%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_52%,rgba(214,164,160,0.28)_0%,rgba(244,238,231,0)_58%)]"
       />
 
       {/* ---------------- DESKTOP SYMMETRICAL PINNED STAGE (lg+) ---------------- */}
@@ -718,18 +718,18 @@ export function ISODifference() {
       >
         <header className="relative z-10 mx-auto flex flex-col items-center text-center">
           <div className="mb-3 flex items-center gap-4">
-            <span aria-hidden="true" className="h-px w-8 bg-iso-gold/75" />
-            <span className="font-sans text-[0.625rem] font-normal tracking-[0.32em] text-iso-gold uppercase">
+            <span aria-hidden="true" className="h-px w-8 bg-iso-gold" />
+            <span className="font-sans text-[0.625rem] font-medium tracking-[0.32em] text-iso-wine uppercase">
               {ISO_DIFFERENCE.eyebrow}
             </span>
-            <span aria-hidden="true" className="h-px w-8 bg-iso-gold/75" />
+            <span aria-hidden="true" className="h-px w-8 bg-iso-gold" />
           </div>
           <h2
             id="iso-difference-heading"
-            className="font-display text-[clamp(2.5rem,4vw,3.5rem)] font-light leading-[1.04] tracking-[-0.015em] text-iso-ivory"
+            className="font-display text-[clamp(2.5rem,4vw,3.5rem)] font-light leading-[1.04] tracking-[-0.015em] text-iso-burgundy"
           >
             {ISO_DIFFERENCE.headingLead}{' '}
-            <span className="italic font-light text-iso-rose">
+            <span className="italic font-light text-iso-wine">
               {ISO_DIFFERENCE.headingAccent}
             </span>
           </h2>
@@ -759,7 +759,7 @@ export function ISODifference() {
                 cy="210"
                 r="204"
                 fill="none"
-                stroke="rgba(198,164,106,0.18)"
+                stroke="rgba(197,164,109,0.22)"
                 strokeWidth="0.75"
                 strokeDasharray="3 11"
               />
@@ -776,7 +776,7 @@ export function ISODifference() {
                 cy="210"
                 r={RING_R}
                 fill="none"
-                stroke="rgba(198,164,106,0.45)"
+                stroke="rgba(197,164,109,0.48)"
                 strokeWidth="0.9"
               />
             </svg>
@@ -791,7 +791,7 @@ export function ISODifference() {
                 ref={trailRef}
                 d="M -95 78 C -30 30, 60 -55, 118 -84 C 45 -20, -65 30, -116 82 C -125 -10, -118 -60, -94 -90 C -18 -75, 58 -52, 108 -24 C 55 -12, 10 -4, -24 0"
                 fill="none"
-                stroke="rgba(198,164,106,0.42)"
+                stroke="rgba(197,164,109,0.44)"
                 strokeWidth="1"
                 strokeLinecap="round"
               />
@@ -821,16 +821,16 @@ export function ISODifference() {
         className="relative z-10 mx-auto flex w-full max-w-2xl flex-col items-center px-6 py-24 sm:px-10 sm:py-28 lg:hidden"
       >
         <div className="mb-4 flex items-center gap-3.5">
-          <span aria-hidden="true" className="h-px w-8 bg-iso-gold/75" />
-          <span className="font-sans text-[0.625rem] font-normal tracking-[0.3em] text-iso-gold uppercase">
+          <span aria-hidden="true" className="h-px w-8 bg-iso-gold" />
+          <span className="font-sans text-[0.625rem] font-medium tracking-[0.3em] text-iso-wine uppercase">
             {ISO_DIFFERENCE.eyebrow}
           </span>
-          <span aria-hidden="true" className="h-px w-8 bg-iso-gold/75" />
+          <span aria-hidden="true" className="h-px w-8 bg-iso-gold" />
         </div>
 
-        <h2 className="text-center font-display text-[clamp(2.35rem,7vw,3.35rem)] font-light leading-[1.04] text-iso-ivory">
+        <h2 className="text-center font-display text-[clamp(2.35rem,7vw,3.35rem)] font-light leading-[1.04] text-iso-burgundy">
           {ISO_DIFFERENCE.headingLead}{' '}
-          <span className="italic font-light text-iso-rose">
+          <span className="italic font-light text-iso-wine">
             {ISO_DIFFERENCE.headingAccent}
           </span>
         </h2>
@@ -849,7 +849,7 @@ export function ISODifference() {
               ref={mobileTrailRef}
               d="M -44 36 C 5 8, 35 -25, 56 -40 C 12 -10, -24 16, -54 38 C -10 10, 20 -12, 42 -26 C 16 -14, -4 -6, -22 0"
               fill="none"
-              stroke="rgba(198,164,106,0.38)"
+              stroke="rgba(197,164,109,0.55)"
               strokeWidth="1"
               strokeLinecap="round"
             />
@@ -869,26 +869,26 @@ export function ISODifference() {
         </div>
 
         {/* Clean Vertical Feature Sequence */}
-        <ol className="flex w-full flex-col border-t border-iso-ivory/15">
+        <ol className="flex w-full flex-col border-t border-iso-burgundy/15">
           {ISO_DIFFERENCE.stages.map((stage, idx) => (
-            <li key={stage.index} className="border-b border-iso-ivory/15 py-7 sm:py-8">
+            <li key={stage.index} className="border-b border-iso-burgundy/15 py-7 sm:py-8">
               <div
                 ref={(el) => {
                   mobileFeatureRefs.current[idx] = el;
                 }}
                 className="flex items-start gap-5 sm:gap-7"
               >
-                <span className="w-12 shrink-0 font-display text-4xl font-light leading-none text-iso-gold/92 sm:text-5xl">
+                <span className="w-12 shrink-0 font-display text-4xl font-light leading-none text-iso-gold sm:text-5xl">
                   {stage.index}
                 </span>
                 <div className="flex flex-col">
-                  <h3 className="font-display text-2xl font-light italic leading-tight text-iso-ivory sm:text-[1.75rem]">
+                  <h3 className="font-display text-2xl font-light italic leading-tight text-iso-burgundy sm:text-[1.75rem]">
                     {stage.title}
                   </h3>
-                  <span className="mt-1 font-sans text-[0.5625rem] font-medium tracking-[0.24em] text-iso-rose/90 uppercase">
+                  <span className="mt-1 font-sans text-[0.5625rem] font-medium tracking-[0.24em] text-iso-wine uppercase">
                     {stage.subtitle}
                   </span>
-                  <p className="mt-2.5 font-sans text-[0.875rem] font-light leading-[1.74] text-iso-ivory/75">
+                  <p className="mt-2.5 font-sans text-[0.875rem] font-light leading-[1.74] text-iso-charcoal/80">
                     {stage.description}
                   </p>
                 </div>
