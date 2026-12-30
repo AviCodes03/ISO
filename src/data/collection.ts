@@ -97,7 +97,7 @@ export const ISO_COLLECTION = {
       description: 'Deep plum-wine clarity made for evening light.',
       image: '/images/iso-shade-burgundy.jpg',
       alt: 'ISO lipstick in Signature Burgundy, deep wine burgundy velvet-satin shade in lacquered burgundy and antique-gold tube',
-      modelImage: '/images/iso-model-burgundy.jpg',
+      modelImage: '/images/products/signature-burgundy/portrait.jpg',
       modelAlt: 'Editorial beauty portrait of an adult female model wearing ISO Signature Burgundy deep wine lipstick in espresso satin styling',
     },
     {
@@ -112,7 +112,7 @@ export const ISO_COLLECTION = {
       description: 'Softened dusty rose veiled in cool cocoa undertones.',
       image: '/images/iso-shade-velvet-rose.jpg',
       alt: 'ISO lipstick in Velvet Rose, dusty rose velvet-satin shade in lacquered burgundy and antique-gold tube',
-      modelImage: '/images/iso-model-velvet-rose.jpg',
+      modelImage: '/images/products/velvet-rose/portrait.jpg',
       modelAlt: 'Editorial beauty portrait of an adult female model wearing ISO Velvet Rose dusty rose lipstick in draped pale ivory silk',
     },
     {
@@ -127,7 +127,7 @@ export const ISO_COLLECTION = {
       description: 'Toasted rosewood warmth. Second-skin composure.',
       image: '/images/iso-shade-nude-poetry.jpg',
       alt: 'ISO lipstick in Nude Poetry, warm rose nude velvet-satin shade in lacquered burgundy and antique-gold tube',
-      modelImage: '/images/iso-model-nude-poetry.jpg',
+      modelImage: '/images/products/nude-poetry/portrait.jpg',
       modelAlt: 'Editorial beauty portrait of an adult female model wearing ISO Nude Poetry warm rose nude lipstick in tailored ivory cashmere',
     },
     {
