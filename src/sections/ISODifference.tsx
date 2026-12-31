@@ -620,16 +620,16 @@ export function ISODifference() {
           }}
           className={`flex max-w-[20.5rem] flex-col ${isLeft ? 'items-end pr-6' : 'items-start pl-6'}`}
         >
-          <span className="font-display text-5xl font-light leading-none tracking-[0.06em] text-iso-gold xl:text-6xl">
+          <span className="font-display text-5xl font-light leading-none tracking-[0.06em] text-[#C6A46A] xl:text-6xl">
             {stage.index}
           </span>
-          <h3 className="mt-2 font-display text-[1.85rem] font-light italic leading-[1.08] text-iso-burgundy xl:text-[2.15rem]">
+          <h3 className="mt-2 font-display text-[1.85rem] font-light italic leading-[1.08] text-[#F8F1F2] [text-shadow:0_2px_18px_rgba(9,6,9,0.75)] xl:text-[2.15rem]">
             {stage.title}
           </h3>
-          <span className="mt-1.5 font-sans text-[0.5625rem] font-medium tracking-[0.26em] text-iso-wine uppercase">
+          <span className="mt-1.5 font-sans text-[0.5625rem] font-medium tracking-[0.26em] text-[#C47D91] uppercase">
             {stage.subtitle}
           </span>
-          <p className="mt-3 font-sans text-[0.8125rem] font-light leading-[1.72] text-iso-charcoal/78 xl:text-[0.875rem]">
+          <p className="mt-3 font-sans text-[0.8125rem] font-light leading-[1.72] text-[#F8F1F2]/82 [text-shadow:0_2px_12px_rgba(9,6,9,0.7)] xl:text-[0.875rem]">
             {stage.description}
           </p>
         </div>
@@ -639,13 +639,13 @@ export function ISODifference() {
             ref={(el) => {
               lineRefs.current[index] = el;
             }}
-            className={`h-px w-full bg-iso-gold/80 ${isLeft ? 'origin-right' : 'origin-left'}`}
+            className={`h-px w-full bg-[#C6A46A]/85 ${isLeft ? 'origin-right' : 'origin-left'}`}
           />
           <span
             ref={(el) => {
               dotRefs.current[index] = el;
             }}
-            className={`absolute h-1.5 w-1.5 rounded-full bg-iso-gold ${
+            className={`absolute h-1.5 w-1.5 rounded-full bg-[#C6A46A] shadow-[0_0_10px_rgba(198,164,106,0.65)] ${
               isLeft ? 'right-0' : 'left-0'
             }`}
           />
@@ -698,17 +698,17 @@ export function ISODifference() {
       ref={sectionRef}
       id="the-iso-difference"
       aria-labelledby="iso-difference-heading"
-      className="relative w-full overflow-x-clip bg-iso-ivory text-iso-charcoal"
+      className="relative w-full overflow-x-clip bg-transparent text-[#F8F1F2]"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-iso-gold/40"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[#C6A46A]/35"
       />
 
-      {/* Soft warm dusty-rose studio halo behind the lacquered burgundy lipstick */}
+      {/* Subtle atmospheric rose-burgundy rim glow so the lacquered lipstick pops off the dark macro canvas */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_52%,rgba(214,164,160,0.28)_0%,rgba(244,238,231,0)_58%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(196,125,145,0.16)_0%,rgba(74,7,29,0.18)_28%,rgba(9,6,9,0)_56%)]"
       />
 
       {/* ---------------- DESKTOP SYMMETRICAL PINNED STAGE (lg+) ---------------- */}
@@ -718,18 +718,18 @@ export function ISODifference() {
       >
         <header className="relative z-10 mx-auto flex flex-col items-center text-center">
           <div className="mb-3 flex items-center gap-4">
-            <span aria-hidden="true" className="h-px w-8 bg-iso-gold" />
-            <span className="font-sans text-[0.625rem] font-medium tracking-[0.32em] text-iso-wine uppercase">
+            <span aria-hidden="true" className="h-px w-8 bg-[#C6A46A]" />
+            <span className="font-sans text-[0.625rem] font-medium tracking-[0.32em] text-[#C6A46A] uppercase">
               {ISO_DIFFERENCE.eyebrow}
             </span>
-            <span aria-hidden="true" className="h-px w-8 bg-iso-gold" />
+            <span aria-hidden="true" className="h-px w-8 bg-[#C6A46A]" />
           </div>
           <h2
             id="iso-difference-heading"
-            className="font-display text-[clamp(2.5rem,4vw,3.5rem)] font-light leading-[1.04] tracking-[-0.015em] text-iso-burgundy"
+            className="font-display text-[clamp(2.5rem,4vw,3.5rem)] font-light leading-[1.04] tracking-[-0.015em] text-[#F8F1F2] [text-shadow:0_4px_24px_rgba(9,6,9,0.75)]"
           >
             {ISO_DIFFERENCE.headingLead}{' '}
-            <span className="italic font-light text-iso-wine">
+            <span className="italic font-light text-[#C47D91]">
               {ISO_DIFFERENCE.headingAccent}
             </span>
           </h2>
@@ -759,7 +759,7 @@ export function ISODifference() {
                 cy="210"
                 r="204"
                 fill="none"
-                stroke="rgba(197,164,109,0.22)"
+                stroke="rgba(198,164,106,0.28)"
                 strokeWidth="0.75"
                 strokeDasharray="3 11"
               />
@@ -776,7 +776,7 @@ export function ISODifference() {
                 cy="210"
                 r={RING_R}
                 fill="none"
-                stroke="rgba(197,164,109,0.48)"
+                stroke="rgba(198,164,106,0.58)"
                 strokeWidth="0.9"
               />
             </svg>
@@ -791,7 +791,7 @@ export function ISODifference() {
                 ref={trailRef}
                 d="M -95 78 C -30 30, 60 -55, 118 -84 C 45 -20, -65 30, -116 82 C -125 -10, -118 -60, -94 -90 C -18 -75, 58 -52, 108 -24 C 55 -12, 10 -4, -24 0"
                 fill="none"
-                stroke="rgba(197,164,109,0.44)"
+                stroke="rgba(198,164,106,0.52)"
                 strokeWidth="1"
                 strokeLinecap="round"
               />
@@ -800,7 +800,7 @@ export function ISODifference() {
             {/* Flying Signature ISO Lipstick */}
             <div
               ref={lipstickWrapRef}
-              className="relative z-10 w-[94px] will-change-transform xl:w-[104px]"
+              className="relative z-10 w-[94px] drop-shadow-[0_20px_42px_rgba(9,6,9,0.78)] will-change-transform xl:w-[104px]"
             >
               {renderSignatureProduct(bulletRef, capRef, shadowRef, true)}
             </div>
@@ -821,16 +821,16 @@ export function ISODifference() {
         className="relative z-10 mx-auto flex w-full max-w-2xl flex-col items-center px-6 py-24 sm:px-10 sm:py-28 lg:hidden"
       >
         <div className="mb-4 flex items-center gap-3.5">
-          <span aria-hidden="true" className="h-px w-8 bg-iso-gold" />
-          <span className="font-sans text-[0.625rem] font-medium tracking-[0.3em] text-iso-wine uppercase">
+          <span aria-hidden="true" className="h-px w-8 bg-[#C6A46A]" />
+          <span className="font-sans text-[0.625rem] font-medium tracking-[0.3em] text-[#C6A46A] uppercase">
             {ISO_DIFFERENCE.eyebrow}
           </span>
-          <span aria-hidden="true" className="h-px w-8 bg-iso-gold" />
+          <span aria-hidden="true" className="h-px w-8 bg-[#C6A46A]" />
         </div>
 
-        <h2 className="text-center font-display text-[clamp(2.35rem,7vw,3.35rem)] font-light leading-[1.04] text-iso-burgundy">
+        <h2 className="text-center font-display text-[clamp(2.35rem,7vw,3.35rem)] font-light leading-[1.04] text-[#F8F1F2] [text-shadow:0_4px_20px_rgba(9,6,9,0.75)]">
           {ISO_DIFFERENCE.headingLead}{' '}
-          <span className="italic font-light text-iso-wine">
+          <span className="italic font-light text-[#C47D91]">
             {ISO_DIFFERENCE.headingAccent}
           </span>
         </h2>
@@ -849,7 +849,7 @@ export function ISODifference() {
               ref={mobileTrailRef}
               d="M -44 36 C 5 8, 35 -25, 56 -40 C 12 -10, -24 16, -54 38 C -10 10, 20 -12, 42 -26 C 16 -14, -4 -6, -22 0"
               fill="none"
-              stroke="rgba(197,164,109,0.55)"
+              stroke="rgba(198,164,106,0.58)"
               strokeWidth="1"
               strokeLinecap="round"
             />
@@ -857,7 +857,7 @@ export function ISODifference() {
 
           <div
             ref={mobileLipstickRef}
-            className="relative z-10 w-[76px] will-change-transform sm:w-[86px]"
+            className="relative z-10 w-[76px] drop-shadow-[0_18px_36px_rgba(9,6,9,0.78)] will-change-transform sm:w-[86px]"
           >
             {renderSignatureProduct(
               mobileBulletRef,
@@ -869,26 +869,26 @@ export function ISODifference() {
         </div>
 
         {/* Clean Vertical Feature Sequence */}
-        <ol className="flex w-full flex-col border-t border-iso-burgundy/15">
+        <ol className="flex w-full flex-col border-t border-[#F8F1F2]/16">
           {ISO_DIFFERENCE.stages.map((stage, idx) => (
-            <li key={stage.index} className="border-b border-iso-burgundy/15 py-7 sm:py-8">
+            <li key={stage.index} className="border-b border-[#F8F1F2]/16 py-7 sm:py-8">
               <div
                 ref={(el) => {
                   mobileFeatureRefs.current[idx] = el;
                 }}
                 className="flex items-start gap-5 sm:gap-7"
               >
-                <span className="w-12 shrink-0 font-display text-4xl font-light leading-none text-iso-gold sm:text-5xl">
+                <span className="w-12 shrink-0 font-display text-4xl font-light leading-none text-[#C6A46A] sm:text-5xl">
                   {stage.index}
                 </span>
                 <div className="flex flex-col">
-                  <h3 className="font-display text-2xl font-light italic leading-tight text-iso-burgundy sm:text-[1.75rem]">
+                  <h3 className="font-display text-2xl font-light italic leading-tight text-[#F8F1F2] [text-shadow:0_2px_14px_rgba(9,6,9,0.7)] sm:text-[1.75rem]">
                     {stage.title}
                   </h3>
-                  <span className="mt-1 font-sans text-[0.5625rem] font-medium tracking-[0.24em] text-iso-wine uppercase">
+                  <span className="mt-1 font-sans text-[0.5625rem] font-medium tracking-[0.24em] text-[#C47D91] uppercase">
                     {stage.subtitle}
                   </span>
-                  <p className="mt-2.5 font-sans text-[0.875rem] font-light leading-[1.74] text-iso-charcoal/80">
+                  <p className="mt-2.5 font-sans text-[0.875rem] font-light leading-[1.74] text-[#F8F1F2]/80 [text-shadow:0_2px_12px_rgba(9,6,9,0.68)]">
                     {stage.description}
                   </p>
                 </div>
