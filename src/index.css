@@ -4,12 +4,13 @@
 /*  ISO Design Tokens (Tailwind v4 @theme)                                    */
 /* -------------------------------------------------------------------------- */
 @theme {
-  /* Brand Palette */
-  --color-iso-burgundy: #35121F;
-  --color-iso-wine: #7C354A;
-  --color-iso-rose: #D6A4A0;
-  --color-iso-ivory: #F4EEE7;
-  --color-iso-gold: #C5A46D;
+  /* Brand Palette — Dark Luxury Identity */
+  --color-iso-obsidian: #090609;
+  --color-iso-burgundy: #4A071D;
+  --color-iso-wine: #70152F;
+  --color-iso-rose: #C47D91;
+  --color-iso-ivory: #F8F1F2;
+  --color-iso-gold: #C6A46A;
   --color-iso-charcoal: #292521;
 
   /* Typography */
@@ -25,15 +26,16 @@
 /*  CSS Custom Properties                                                     */
 /* -------------------------------------------------------------------------- */
 :root {
-  --iso-burgundy: #35121F;
-  --iso-wine: #7C354A;
-  --iso-rose: #D6A4A0;
-  --iso-ivory: #F4EEE7;
-  --iso-gold: #C5A46D;
+  --iso-obsidian: #090609;
+  --iso-burgundy: #4A071D;
+  --iso-wine: #70152F;
+  --iso-rose: #C47D91;
+  --iso-ivory: #F8F1F2;
+  --iso-gold: #C6A46A;
   --iso-charcoal: #292521;
 
   /* Semantic surfaces & text */
-  --iso-bg-primary: var(--iso-burgundy);
+  --iso-bg-primary: var(--iso-obsidian);
   --iso-text-primary: var(--iso-ivory);
   --iso-accent: var(--iso-gold);
 

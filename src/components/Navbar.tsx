@@ -142,8 +142,8 @@ export function Navbar() {
           ? 'text-iso-burgundy'
           : 'text-iso-burgundy/75 hover:text-iso-burgundy'
         : active
-          ? 'text-iso-ivory'
-          : 'text-iso-ivory/82 hover:text-iso-ivory'
+          ? 'text-iso-ivory [text-shadow:0_1px_10px_rgba(9,6,9,0.72)]'
+          : 'text-iso-ivory/86 [text-shadow:0_1px_10px_rgba(9,6,9,0.72)] hover:text-iso-ivory'
     }`;
 
   return (
@@ -161,7 +161,9 @@ export function Navbar() {
               to="/"
               onClick={closeMenu}
               className={`shrink-0 py-1 font-display text-[1.2rem] font-light tracking-[0.26em] transition-colors duration-300 hover:opacity-75 sm:text-[1.35rem] ${
-                useDarkInk ? 'text-iso-burgundy' : 'text-iso-ivory'
+                useDarkInk
+                  ? 'text-iso-burgundy'
+                  : 'text-iso-ivory [text-shadow:0_1px_12px_rgba(9,6,9,0.78)]'
               }`}
               aria-label="ISO — Home"
             >
