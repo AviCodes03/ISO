@@ -57,11 +57,11 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative w-full overflow-x-clip bg-[#15060C] text-iso-ivory">
+    <footer className="relative w-full overflow-x-clip bg-[#090609] text-[#F8F1F2]">
       {/* 1. Top Color-Blocked Split Band */}
       <div className="grid w-full grid-cols-1 lg:grid-cols-12">
         {/* LEFT: Rich Wine Navigation Block */}
-        <div className="bg-iso-wine px-6 py-11 text-iso-ivory sm:px-10 sm:py-12 lg:col-span-7 lg:px-12 lg:py-14 xl:px-14">
+        <div className="bg-[#70152F] px-6 py-11 text-[#F8F1F2] sm:px-10 sm:py-12 lg:col-span-7 lg:px-12 lg:py-14 xl:px-14">
           <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:gap-x-6 xl:gap-x-8">
             {/* SHOP */}
             <nav aria-label="Shop shades">
@@ -157,8 +157,8 @@ export function Footer() {
           </div>
         </div>
 
-        {/* RIGHT: Obsidian Burgundy Newsletter Panel */}
-        <div className="flex flex-col justify-center bg-[#15060C] px-6 py-11 sm:px-10 sm:py-12 lg:col-span-5 lg:px-10 lg:py-14 xl:px-14">
+        {/* RIGHT: Almost Black Newsletter Panel */}
+        <div className="flex flex-col justify-center bg-[#090609] px-6 py-11 sm:px-10 sm:py-12 lg:col-span-5 lg:px-10 lg:py-14 xl:px-14">
           <h2 className="font-display text-[clamp(1.9rem,3vw,2.75rem)] font-medium tracking-[0.06em] leading-none text-iso-ivory uppercase">
             Keep Up With ISO
           </h2>
@@ -226,12 +226,12 @@ export function Footer() {
       </div>
 
       {/* 2. Compact Legal & Signature Row */}
-      <div className="flex flex-col items-start justify-between gap-2 border-t border-iso-ivory/8 bg-[#120409] px-6 py-4 sm:flex-row sm:items-center sm:px-10 lg:px-12 xl:px-14">
-        <p className="font-sans text-[0.625rem] font-light tracking-[0.2em] text-iso-ivory/48 uppercase">
+      <div className="flex flex-col items-start justify-between gap-2 border-t border-[#F8F1F2]/10 bg-[#090609] px-6 py-4 sm:flex-row sm:items-center sm:px-10 lg:px-12 xl:px-14">
+        <p className="font-sans text-[0.625rem] font-light tracking-[0.2em] text-[#F8F1F2]/50 uppercase">
           © {currentYear} {ISO_BRAND.name}. All rights reserved.
         </p>
 
-        <p className="font-sans text-[0.625rem] font-light tracking-[0.24em] text-iso-gold/75 uppercase">
+        <p className="font-sans text-[0.625rem] font-light tracking-[0.24em] text-[#C6A46A]/80 uppercase">
           {ISO_BRAND.tagline}
         </p>
       </div>
@@ -239,7 +239,7 @@ export function Footer() {
       {/* 3. Monumental Oversized Wordmark Band */}
       <div
         aria-hidden="true"
-        className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_40%,rgba(74,30,45,0.28)_0%,rgba(16,5,9,1)_72%)] px-4 pt-6 pb-8 select-none sm:px-8 sm:pt-8 sm:pb-10"
+        className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_40%,rgba(74,7,29,0.42)_0%,rgba(9,6,9,1)_72%)] px-4 pt-6 pb-8 select-none sm:px-8 sm:pt-8 sm:pb-10"
       >
         <div className="flex w-full items-center justify-center gap-[4vw] font-display text-[clamp(6.8rem,26vw,22rem)] font-medium italic leading-[0.8] tracking-[0.06em] text-iso-ivory/[0.14] sm:gap-[6vw]">
           <span>I</span>

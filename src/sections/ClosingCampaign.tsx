@@ -10,7 +10,7 @@ export function ClosingCampaign() {
   return (
     <section
       aria-label="Closing ISO campaign"
-      className="relative w-full overflow-hidden bg-[#1D0912]"
+      className="relative w-full overflow-hidden bg-[#090609]"
     >
       <div className="relative aspect-[16/9] max-h-[100svh] w-full overflow-hidden">
         <motion.img
@@ -28,7 +28,7 @@ export function ClosingCampaign() {
         {/* Subtle centred dark veil strictly for typography legibility */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(16,4,9,0.62)_0%,rgba(16,4,9,0.28)_55%,rgba(16,4,9,0.42)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(9,6,9,0.68)_0%,rgba(74,7,29,0.28)_55%,rgba(9,6,9,0.48)_100%)]"
         />
 
         {/* Centred editorial composition inside the photograph */}

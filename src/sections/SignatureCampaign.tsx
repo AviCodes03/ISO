@@ -119,7 +119,7 @@ export function SignatureCampaign() {
       ref={sectionRef}
       id="signature-campaign"
       aria-labelledby="signature-campaign-heading"
-      className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#1A070F] text-iso-ivory lg:justify-center"
+      className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#090609] text-[#F8F1F2] lg:justify-center"
     >
       {/* Full-screen model campaign photograph */}
       <img
@@ -131,16 +131,16 @@ export function SignatureCampaign() {
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[56%_14%] will-change-transform lg:object-[70%_20%]"
       />
 
-      {/* Directional dark burgundy veil for left-side legibility — keeps model unobstructed */}
+      {/* Directional dark almost-black & deep burgundy veil for left-side legibility — keeps model unobstructed */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(22,6,12,0.14)_0%,rgba(22,6,12,0.06)_36%,rgba(20,5,11,0.76)_66%,rgba(16,4,9,0.95)_100%)] lg:bg-[linear-gradient(90deg,rgba(18,4,10,0.84)_0%,rgba(20,5,11,0.52)_26%,rgba(20,5,11,0.12)_48%,rgba(20,5,11,0)_66%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(9,6,9,0.22)_0%,rgba(9,6,9,0.06)_36%,rgba(9,6,9,0.8)_66%,rgba(9,6,9,0.96)_100%)] lg:bg-[linear-gradient(90deg,rgba(9,6,9,0.9)_0%,rgba(74,7,29,0.44)_28%,rgba(9,6,9,0.12)_50%,rgba(9,6,9,0)_68%)]"
       />
 
-      {/* Delicate top champagne-gold hairline transition from Warm Ivory ISODifference */}
+      {/* Delicate top champagne-gold hairline transition from DarkFormulaExperience */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-iso-gold/30"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[#C6A46A]/32"
       />
 
       {/* Left-side Signature Burgundy Lipstick + Editorial Details */}

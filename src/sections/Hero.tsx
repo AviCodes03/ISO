@@ -113,10 +113,10 @@ export function Hero() {
       ref={sectionRef}
       id="top"
       aria-label="ISO campaign hero"
-      className="relative flex min-h-svh w-full flex-col justify-end overflow-hidden bg-[#16050B] text-iso-ivory lg:justify-center"
+      className="relative flex min-h-svh w-full flex-col justify-end overflow-hidden bg-[#090609] text-[#F8F1F2] lg:justify-center"
     >
       {/* Full-viewport looping campaign video with official poster fallback */}
-      <div className="absolute inset-0 z-0 overflow-hidden bg-[#16050B]">
+      <div className="absolute inset-0 z-0 overflow-hidden bg-[#090609]">
         <img
           src={ISO_BRAND.heroPoster}
           alt="ISO luxury lipstick campaign portrait featuring deep burgundy lips against a dark burgundy backdrop"
@@ -144,18 +144,22 @@ export function Hero() {
           />
         )}
 
-        {/* Restrained edge scrims strictly preserving legibility */}
+        {/* Restrained edge scrims strictly preserving legibility & seamless transition into dark canvas */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(22,5,11,0.68)_0%,rgba(22,5,11,0.28)_30%,rgba(22,5,11,0)_52%)] lg:block"
+          className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(9,6,9,0.72)_0%,rgba(9,6,9,0.32)_30%,rgba(9,6,9,0)_52%)] lg:block"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(22,5,11,0.44)_0%,rgba(22,5,11,0)_24%,rgba(22,5,11,0.1)_52%,rgba(22,5,11,0.72)_80%,rgba(22,5,11,0.92)_100%)] lg:hidden"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(9,6,9,0.48)_0%,rgba(9,6,9,0)_24%,rgba(9,6,9,0.1)_52%,rgba(9,6,9,0.78)_80%,rgba(9,6,9,0.96)_100%)] lg:hidden"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[linear-gradient(180deg,rgba(22,5,11,0.52)_0%,rgba(22,5,11,0)_100%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[linear-gradient(180deg,rgba(9,6,9,0.58)_0%,rgba(9,6,9,0)_100%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-[linear-gradient(180deg,rgba(9,6,9,0)_0%,rgba(9,6,9,0.92)_100%)]"
         />
       </div>
 
