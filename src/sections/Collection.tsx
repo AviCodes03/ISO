@@ -24,7 +24,7 @@ const FEATURED_PRODUCT_IDS = [
  * over the product photograph container — never over text or buttons.
  */
 export function Collection() {
-  const { addStandardItem, openCustomModal } = useCart();
+  const { addStandardItem } = useCart();
   const [hoveredImageId, setHoveredImageId] = useState<string | null>(null);
   const [toggledCardIds, setToggledCardIds] = useState<Record<string, boolean>>({});
 
@@ -94,18 +94,13 @@ export function Collection() {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={openCustomModal}
-            className="group/custom inline-flex cursor-pointer items-center gap-2.5 border-b border-[#321B43]/70 pb-1 font-sans text-[0.625rem] font-medium tracking-[0.26em] text-[#321B43] uppercase transition-colors duration-300 hover:border-[#C6A46A] hover:text-[#F8F1F2]"
-          >
-            <span>The Custom Edit</span>
-            <ArrowRight
-              className="h-3 w-3 text-[#321B43] transition-transform duration-300 group-hover/custom:translate-x-1 group-hover/custom:text-[#C6A46A]"
-              strokeWidth={1.35}
-              aria-hidden="true"
-            />
-          </button>
+          <img
+            src="/images/iso-collection-trio.png"
+            alt="ISO lipstick trio in burgundy, dusty rose, and warm mocha with gold collars and engraved caps"
+            loading="lazy"
+            decoding="async"
+            className="h-28 w-auto shrink-0 self-end object-contain drop-shadow-[0_10px_22px_rgba(50,27,67,0.28)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.05] hover:drop-shadow-[0_14px_28px_rgba(216,196,232,0.44)] sm:h-32 sm:self-auto lg:h-36"
+          />
         </div>
 
         {/* Three Large Editorial Product Columns */}
@@ -253,7 +248,7 @@ export function Collection() {
         </div>
 
         {/* Refined Editorial Navigation to Existing Full Collection Page */}
-        <div className="mt-20 flex flex-col items-center border-t border-[#F8F1F2]/16 pt-14 text-center lg:mt-24 lg:pt-16">
+        <div className="mt-16 flex flex-col items-center border-b border-[#F8F1F2]/16 pb-14 text-center lg:mt-20 lg:pb-16">
           <Link
             to="/collection"
             className="group/all inline-flex items-center gap-3.5 border-b border-[#C6A46A] pb-2 font-sans text-[0.7rem] font-medium tracking-[0.3em] text-[#F8F1F2] uppercase transition-colors duration-300 hover:border-[#F8F1F2] hover:text-[#E2C68A]"
